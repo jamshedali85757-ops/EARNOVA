@@ -1,109 +1,242 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d1b35">
-<title>EARNOVA — Global Opportunities</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10264a">
+<title>EARNOVA Welfare | Hope for Everyone</title>
 <style>
-:root{--navy:#0d1b35;--blue:#2563eb;--bg:#f4f6fb;--ink:#18243a;--muted:#68758a;--line:#e5e9f1;--white:#fff;--green:#0b8f68}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:220px 1fr}
-.sidebar{background:var(--navy);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:24px;min-height:100vh;position:sticky;top:0;height:100vh}
-.brand{font-weight:850;letter-spacing:.13em;font-size:17px;padding:4px 10px}.brand span{color:#4fd1a1}
-.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#c5d0e3;text-align:left;padding:12px 13px;border-radius:9px;font-weight:600}.nav button.active,.nav button:hover{background:#2563eb;color:#fff}
-.admin-link{margin-top:auto;border:1px solid #31425f;border-radius:10px;padding:12px;color:#9ee5ce;font-size:12px}
-.main{min-width:0}.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
-.topbar small{color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}.avatar{width:32px;height:32px;border-radius:50%;background:#dce8ff;color:#1745a5;display:grid;place-items:center;font-weight:800}
-.content{max-width:1200px;margin:auto;padding:28px}
-h1{font-size:25px;margin:0 0 7px}h2{font-size:18px;margin:0 0 14px}.sub{color:var(--muted);margin:0 0 22px}.hero{background:linear-gradient(120deg,#102448,#1d4c91);color:#fff;border-radius:16px;padding:24px;margin-bottom:22px;display:flex;justify-content:space-between;gap:20px;align-items:center}.hero p{color:#d5e2f7;margin:8px 0 0}.hero strong{font-size:23px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:18px}.filters{display:grid;grid-template-columns:minmax(180px,1fr) 190px 190px;gap:12px;margin-bottom:15px}
-input,select,textarea{width:100%;border:1px solid #dce2ec;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#6b9cff;box-shadow:0 0 0 3px #2563eb18}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 17px}.chip{border:1px solid var(--line);background:#fff;color:#516078;border-radius:20px;padding:7px 12px;font-size:12px}.chip.active{background:#eaf1ff;color:#1d55c5;border-color:#c9d9ff}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.listing{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:10px;min-width:0}.listing-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.company{font-weight:750}.verified{color:var(--green);font-size:11px}.tag{font-size:10px;border-radius:20px;padding:5px 8px;background:#e8f8f1;color:#087653;white-space:nowrap}.listing h3{font-size:15px;margin:0}.listing p{color:var(--muted);font-size:12px;line-height:1.55;margin:0;min-height:38px}.listing-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:11px;margin-top:auto}.price{font-weight:750;font-size:12px}.muted{color:var(--muted);font-size:11px}
-.btn{border:0;border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font-weight:700;font-size:12px}.btn:hover{background:#174ec0}.btn.secondary{background:#eef2f8;color:#31415d}.btn.outline{background:#fff;color:#2458c5;border:1px solid #cbd9f7}.btn.danger{background:#fff0f0;color:#b42318}
-.page{display:none}.page.active{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.stat b{display:block;font-size:22px;margin-top:6px}.empty{text-align:center;padding:42px 12px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:6px}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:650}
-.notice{background:#fff8e7;border:1px solid #f4dfaa;color:#77550b;border-radius:10px;padding:12px;font-size:12px;line-height:1.5;margin:14px 0}
-.modal-back{position:fixed;inset:0;background:#07142b80;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-back.show{display:flex}.modal{background:#fff;border-radius:15px;padding:22px;max-width:520px;width:100%;max-height:90vh;overflow:auto}.modal-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.x{border:0;background:#eef2f8;border-radius:50%;width:30px;height:30px}.modal p{color:var(--muted);line-height:1.6}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.mobile-menu{display:none}
-footer{color:#8993a5;font-size:11px;padding:25px 0;text-align:center}
-@media(max-width:760px){.app{display:block}.sidebar{height:auto;min-height:0;position:relative;padding:12px;gap:10px}.brand{padding:4px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.admin-link{display:none}.topbar{height:52px;padding:0 15px}.content{padding:18px 14px}.filters{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero{padding:18px}.hero strong{font-size:18px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#17243a}
+header{background:#10264a;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#66b6ff}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 14px;font-weight:bold}
+nav button{background:#203c65;color:white}
+nav button:hover,nav button.active{background:#2876e8;color:white}
+main{max-width:1100px;margin:auto;padding:20px}
+section{margin-bottom:20px}
+.hero{background:linear-gradient(125deg,#10264a,#2469bd);color:white;border-radius:18px;padding:35px 25px}
+.hero h1{font-size:36px;margin:0 0 12px}
+.hero p{line-height:1.7;max-width:650px;color:#e4efff}
+.btn{background:#1769d2;color:white}
+.btn2{background:#e9f1ff;color:#174e9c}
+.card{background:white;border:1px solid #e1e7ef;border-radius:13px;padding:20px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.grid .card{margin:0}
+h2{font-size:23px}
+h3{margin-top:0}
+.muted{color:#68758a;line-height:1.6}
+.icon{font-size:29px}
+input,select,textarea{display:block;width:100%;padding:12px;margin:7px 0 15px;border:1px solid #d6deea;border-radius:8px;font:inherit;background:white}
+textarea{min-height:100px}
+label{font-weight:bold;font-size:14px}
+.notice{background:#fff6df;color:#73551c;border:1px solid #f0dfad;padding:14px;border-radius:10px;line-height:1.6;font-size:13px}
+.success{background:#e7f8ef;color:#176c46;padding:12px;border-radius:8px;margin-top:12px}
+.hidden{display:none!important}
+.stat{font-size:25px;font-weight:bold;color:#1769d2}
+.item{border-bottom:1px solid #e5e9ef;padding:13px 0}
+footer{text-align:center;background:#10264a;color:#dce8fa;padding:28px 15px;line-height:1.8}
+a{color:inherit}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:29px}header{padding:15px}main{padding:13px}nav{width:100%}nav button{font-size:12px;padding:10px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
- <div class="brand">EARN<span>OVA</span></div>
- <nav class="nav" aria-label="Main navigation">
-  <button class="active" data-page="home">⌂ &nbsp;Home</button>
-  <button data-page="explore">⌕ &nbsp;Explore</button>
-  <button data-page="work">▤ &nbsp;My Work</button>
-  <button data-page="academy">▣ &nbsp;Academy</button>
-  <button data-page="earnings">◈ &nbsp;Earnings</button>
-  <button data-page="profile">◉ &nbsp;Profile</button>
-  <button data-page="founder">⚙ &nbsp;Founder Control</button>
+
+<header>
+ <div class="logo">EARN<span>OVA</span></div>
+ <nav>
+  <button class="active" onclick="show('home',this)">Home</button>
+  <button onclick="show('mission',this)">Our Mission</button>
+  <button onclick="show('help',this)">Request Help</button>
+  <button onclick="show('volunteer',this)">Volunteer</button>
+  <button onclick="show('support',this)">Support Us</button>
+  <button onclick="show('founder',this)">Founder</button>
  </nav>
- <div class="admin-link">◉ &nbsp; FOUNDER CONTROL CENTER<br><span style="color:#c5d0e3">Prototype mode · Local device</span></div>
-</aside>
-<main class="main">
-<header class="topbar"><div><b id="topTitle">Home</b><br><small>Global opportunities. Real skills. Fair work.</small></div><div class="top-actions"><span class="muted">Demo account</span><div class="avatar">E</div></div></header>
-<div class="content">
-<section class="page active" id="home">
- <div class="hero"><div><strong>Build skills. Find opportunities.</strong><p>Explore services, remote work and research opportunities in one place.</p></div><button class="btn" onclick="showPage('explore')">Explore marketplace →</button></div>
- <h2>Marketplace highlights</h2><p class="sub">A starter selection of sample listings. Demo listings are not verified real jobs.</p>
- <div class="cards" id="homeCards"></div>
- <div class="notice">EARNOVA is currently a front-end prototype. Sample listings and amounts are illustrative only. No jobs, clients, payments or income are guaranteed.</div>
-</section>
-<section class="page" id="explore">
- <h1>Marketplace</h1><p class="sub">Discover services, remote jobs and research opportunities.</p>
- <div class="panel">
-  <div class="filters"><input id="search" placeholder="Search services, jobs or talent…" oninput="renderListings()"><select id="module" onchange="renderListings()"><option value="All">All opportunities</option><option>Service</option><option>Remote Job</option><option>Research</option></select><select id="category" onchange="renderListings()"><option value="All">All categories</option><option>Graphic Design</option><option>Web Development</option><option>Translation & Writing</option><option>Legal & Data Research</option></select></div>
-  <div class="chips"><button class="chip active" onclick="quickCat('All',this)">All</button><button class="chip" onclick="quickCat('Graphic Design',this)">Graphic Design</button><button class="chip" onclick="quickCat('Web Development',this)">Web Development</button><button class="chip" onclick="quickCat('Translation & Writing',this)">Translation & Writing</button><button class="chip" onclick="quickCat('Legal & Data Research',this)">Legal & Data Research</button></div>
-  <div class="muted" id="count"></div>
+</header>
+
+<main>
+
+<section id="home">
+ <div class="hero">
+  <h1>Helping People.<br>Restoring Hope.</h1>
+  <p>A community welfare initiative connecting people in need with volunteers, supporters and opportunities across Pakistan.</p>
+  <button class="btn" onclick="show('help')">Request Assistance</button>
+  <button class="btn2" onclick="show('volunteer')">Become a Volunteer</button>
  </div>
- <div class="cards" id="listings"></div>
+ <h2>Our Areas of Support</h2>
+ <div class="grid">
+  <div class="card"><div class="icon">🍲</div><h3>Food Assistance</h3><p class="muted">Support for families struggling to meet basic food needs.</p></div>
+  <div class="card"><div class="icon">📚</div><h3>Education</h3><p class="muted">Helping children and students access learning opportunities.</p></div>
+  <div class="card"><div class="icon">🏥</div><h3>Medical Support</h3><p class="muted">Connecting people with possible medical assistance resources.</p></div>
+  <div class="card"><div class="icon">🏠</div><h3>Family Support</h3><p class="muted">Assistance for vulnerable families facing difficult circumstances.</p></div>
+  <div class="card"><div class="icon">🤝</div><h3>Emergency Help</h3><p class="muted">Connecting urgent needs with available community support.</p></div>
+  <div class="card"><div class="icon">💼</div><h3>Skills & Work</h3><p class="muted">Sharing learning and employment opportunities.</p></div>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <h2>Our Promise</h2>
+  <p class="muted">Every person deserves dignity, respect and an opportunity to improve their life. We aim to build a transparent and compassionate community.</p>
+  <button class="btn" onclick="show('mission')">Discover Our Mission</button>
+ </div>
 </section>
-<section class="page" id="work"><h1>My Work</h1><p class="sub">Your saved applications and orders on this device.</p><div class="panel" id="workList"></div></section>
-<section class="page" id="academy"><h1>EARNOVA Academy</h1><p class="sub">Build practical skills before applying for opportunities.</p><div class="cards">
- <article class="listing"><span class="tag">Free learning path</span><h3>Freelancing fundamentals</h3><p>Learn how profiles, proposals, client communication and delivery work.</p><div class="listing-foot"><span class="muted">Beginner</span><button class="btn outline" onclick="academyInfo('Freelancing fundamentals')">View outline</button></div></article>
- <article class="listing"><span class="tag">Free learning path</span><h3>Digital skills starter</h3><p>Explore writing, spreadsheets, design basics and web development foundations.</p><div class="listing-foot"><span class="muted">Beginner</span><button class="btn outline" onclick="academyInfo('Digital skills starter')">View outline</button></div></article>
- </div><div class="notice">Learning material is a roadmap placeholder. We will add actual lessons and resources in a later version.</div></section>
-<section class="page" id="earnings"><h1>Earnings</h1><p class="sub">Payment tracking will be enabled after a secure backend and payment provider are connected.</p><div class="stats"><div class="stat"><span class="muted">Available balance</span><b>Not connected</b></div><div class="stat"><span class="muted">Payments</span><b>0</b></div><div class="stat"><span class="muted">Payout status</span><b>Setup needed</b></div></div><div class="notice">Do not send money to anyone claiming to activate EARNOVA earnings. This prototype does not collect or transfer payments.</div></section>
-<section class="page" id="profile"><h1>Profile</h1><p class="sub">Your public-facing profile details. You can edit these any time.</p><div class="panel"><label>Your display name</label><input id="displayName" placeholder="Enter your name"><br><br><label>Your main skill</label><input id="skill" placeholder="e.g. Writing, design, web development"><br><br><label>Short bio</label><textarea id="bio" rows="3" placeholder="Write a short introduction"></textarea><br><br><button class="btn" onclick="saveProfile()">Save profile</button><span id="profileMsg" class="muted" style="margin-left:10px"></span></div></section>
-<section class="page" id="founder"><h1>Founder Control Center</h1><p class="sub">Manage EARNOVA's basic identity and founder information on this device.</p><div class="panel"><h2>Platform identity</h2><label>Platform name</label><input id="platformName" value="EARNOVA"><br><br><label>Founder name</label><input id="founderName" value="Jamshed Ali"><br><br><label>Country</label><input id="founderCountry" value="Pakistan"><br><br><label>Platform mission</label><textarea id="platformMission" rows="3">Connect people with genuine work opportunities, practical learning and fair access to digital skills worldwide.</textarea><br><br><label>Contact email (optional — add your own)</label><input id="contactEmail" type="email" placeholder="Enter an email you control"><br><br><button class="btn" onclick="saveFounder()">Save founder settings</button><span id="founderMsg" class="muted" style="margin-left:10px"></span></div><div class="notice">These settings are saved only in this browser. This is not secure admin authentication and does not publish changes to other users. Never enter passwords, bank details, CNIC numbers or private keys here.</div><div class="panel"><h2>Founder vision</h2><p id="visionPreview">Connect people with genuine work opportunities, practical learning and fair access to digital skills worldwide.</p><p class="muted">Future development: secure sign-in, shared database, verified job providers, dispute support and compliant payment integration.</p></div></section>
-<footer>© 2026 EARNOVA · Prototype · Built to grow responsibly</footer>
-</div>
+
+<section id="mission" class="hidden">
+ <div class="card">
+  <h2>Our Mission</h2>
+  <p class="muted">EARNOVA aims to connect people who need assistance with people who are willing and able to help.</p>
+  <h3>Our principles</h3>
+  <ul class="muted">
+   <li>Human dignity and equal respect.</li>
+   <li>Transparency in assistance and spending.</li>
+   <li>Fair and responsible verification.</li>
+   <li>No discrimination based on background.</li>
+   <li>Privacy and protection of vulnerable people.</li>
+  </ul>
+  <h3>Our starting point</h3>
+  <p class="muted">Pakistan. Our long-term vision is to build a wider network of responsible community support.</p>
+ </div>
+</section>
+
+<section id="help" class="hidden">
+ <div class="card">
+  <h2>Request Assistance</h2>
+  <p class="muted">If you or your family need support, you can record a request using this form.</p>
+  <form id="helpForm">
+   <label>Your name (or preferred name)</label>
+   <input name="name" required maxlength="70" placeholder="Your name">
+   <label>City / District</label>
+   <input name="city" required maxlength="70" placeholder="e.g. Nawabshah, Sindh">
+   <label>Type of assistance</label>
+   <select name="type" required>
+    <option value="">Select assistance</option>
+    <option>Food</option><option>Education</option>
+    <option>Medical</option><option>Emergency</option>
+    <option>Family support</option><option>Skills or employment</option>
+    <option>Other</option>
+   </select>
+   <label>Briefly explain what help is needed</label>
+   <textarea name="details" required maxlength="700" placeholder="Please explain your situation without sharing private documents."></textarea>
+   <label>Optional contact information</label>
+   <input name="contact" maxlength="80" placeholder="Optional phone or email">
+   <button class="btn" type="submit">Submit Request</button>
+  </form>
+  <div id="helpMsg"></div>
+ </div>
+ <div class="notice">Privacy: Do not enter CNIC numbers, bank details, passwords, OTPs, medical reports or other sensitive documents. Submission does not guarantee assistance.</div>
+</section>
+
+<section id="volunteer" class="hidden">
+ <div class="card">
+  <h2>Become a Volunteer</h2>
+  <p class="muted">Your time, knowledge and kindness can make a difference.</p>
+  <form id="volForm">
+   <label>Your name</label><input name="name" required maxlength="70">
+   <label>City / District</label><input name="city" required maxlength="70">
+   <label>How would you like to help?</label>
+   <select name="skill" required>
+    <option value="">Select an area</option>
+    <option>Food distribution</option><option>Education</option>
+    <option>Medical community support</option><option>Emergency response</option>
+    <option>Digital skills</option><option>Community coordination</option>
+    <option>Other</option>
+   </select>
+   <label>Optional contact</label><input name="contact" maxlength="80">
+   <button class="btn" type="submit">Register Interest</button>
+  </form>
+  <div id="volMsg"></div>
+ </div>
+</section>
+
+<section id="support" class="hidden">
+ <div class="card">
+  <h2>Support EARNOVA</h2>
+  <p class="muted">You can support this mission through volunteering, sharing verified needs or helping us build a responsible community network.</p>
+  <h3>Ways to contribute</h3>
+  <ul class="muted">
+   <li>Volunteer your time.</li>
+   <li>Share useful educational resources.</li>
+   <li>Help identify genuine community needs with consent.</li>
+   <li>Connect us with responsible welfare partners.</li>
+  </ul>
+  <div class="notice">We are not currently accepting online donations. No bank account or payment gateway is connected. Any future fundraising will require appropriate legal arrangements, verification and public financial records.</div>
+ </div>
+</section>
+
+<section id="founder" class="hidden">
+ <div class="card">
+  <h2>Founder</h2>
+  <h3>Jamshed Ali</h3>
+  <p class="muted">Founder of EARNOVA — a welfare initiative built on the belief that helping another human being is a shared responsibility.</p>
+  <p class="muted">Vision: To connect people in need with people who can help, starting in Pakistan.</p>
+ </div>
+ <div class="card">
+  <h2>Local Management Dashboard</h2>
+  <p class="muted">These records are available only in this browser on this device. This is not a secure administrator login or a shared database.</p>
+  <div class="grid">
+   <div class="card"><span class="muted">Help requests</span><div class="stat" id="hc">0</div></div>
+   <div class="card"><span class="muted">Volunteers</span><div class="stat" id="vc">0</div></div>
+  </div>
+  <h3>Help requests</h3><div id="helpList"></div>
+  <h3>Volunteer interests</h3><div id="volList"></div>
+  <button class="btn" onclick="exportData()">Export records</button>
+  <button class="btn2" onclick="clearData()">Clear local records</button>
+ </div>
+</section>
+
 </main>
-</div>
-<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-top"><div><div class="muted" id="modalType"></div><h2 id="modalTitle"></h2></div><button class="x" onclick="closeModal()">✕</button></div><p id="modalCompany"></p><p id="modalDesc"></p><div class="notice" id="modalNotice">Demo listing only. This is not a confirmed job or paid contract.</div><div class="modal-actions"><button class="btn" id="applyBtn">Save opportunity</button><button class="btn secondary" onclick="closeModal()">Close</button></div></div></div>
+
+<footer>
+ <b>EARNOVA Welfare</b><br>
+ Helping People · Restoring Hope<br>
+ Starting in Pakistan<br>
+ <small>Community welfare prototype · 2026</small>
+</footer>
+
 <script>
-const items=[
-{id:1,company:"Lucas Ferreira",type:"Service",category:"Web Development",title:"Next.js & Supabase SaaS MVP Architecture",desc:"Production-ready responsive web app with PostgreSQL schema, role-based auth, and clean API endpoints.",price:"Starting at (Demo) $950.00",rate:"4.9 (42 reviews)",label:"Service"},
-{id:2,company:"NordPay Systems",type:"Remote Job",category:"Graphic Design",title:"Junior Graphic & Brand Systems Designer",desc:"Entry-level remote role creating social kits, product illustrations, and internal design systems.",price:"Hourly range (Demo) $28–$38/hr",rate:"Remote · EMEA / Global",label:"Remote Job"},
-{id:3,company:"Mai-Ling Chen",type:"Service",category:"Translation & Writing",title:"EN / ZH Product Localization & Help Center Copy",desc:"Human-verified localization, onboarding flows, and compliance documentation for fintech and SaaS teams.",price:"Package rate (Demo) $240.00",rate:"5.0 (18 reviews)",label:"Service"},
-{id:4,company:"Tariq Al-Mansoor",type:"Research",category:"Legal & Data Research",title:"Cross-Border Compliance & Market Research Briefs",desc:"Structured regulatory summaries, competitor benchmarking, and cited primary-source research reports.",price:"Hourly rate (Demo) $42.00/hr",rate:"4.9 (19 reviews)",label:"Research"}
-];
-let selected=null;
-function safeGet(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
-function safeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('topTitle').textContent=({home:'Home',explore:'Marketplace',work:'My Work',academy:'Academy',earnings:'Earnings',profile:'Profile',founder:'Founder Control Center'})[p];if(p==='work')renderWork();if(p==='profile')loadProfile();if(p==='founder')loadFounder();window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function card(x){return `<article class="listing"><div class="listing-head"><div><div class="company">${x.company} <span class="verified">✓</span></div><div class="muted">${x.type} · ${x.rate}</div></div><span class="tag">${x.label}</span></div><h3>${x.title}</h3><p>${x.desc}</p><div class="listing-foot"><span class="price">${x.price}</span><button class="btn" onclick="openItem(${x.id})">${x.type==='Remote Job'?'Inspect & Apply':x.type==='Research'?'View Profile & Order':'View Details'}</button></div></article>`}
-function renderListings(){let q=(document.getElementById('search').value||'').toLowerCase(),m=document.getElementById('module').value,c=document.getElementById('category').value;let a=items.filter(x=>(m==='All'||x.type===m)&&(c==='All'||x.category===c)&&[x.title,x.company,x.desc,x.category].join(' ').toLowerCase().includes(q));document.getElementById('count').textContent=`Showing ${a.length} sample listings`;document.getElementById('listings').innerHTML=a.length?a.map(card).join(''):'<div class="empty" style="grid-column:1/-1">No matching opportunities. Try another search.</div>'}
-function quickCat(c,b){document.getElementById('category').value=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderListings()}
-function openItem(id){selected=items.find(x=>x.id===id);document.getElementById('modalType').textContent=selected.type+' · '+selected.category;document.getElementById('modalTitle').textContent=selected.title;document.getElementById('modalCompany').textContent=selected.company+' · '+selected.rate;document.getElementById('modalDesc').textContent=selected.desc+' '+selected.price;document.getElementById('modalBack').classList.add('show');document.getElementById('applyBtn').onclick=saveOpportunity}
-function closeModal(){document.getElementById('modalBack').classList.remove('show')}
-function saveOpportunity(){let saved=safeGet('earnova_work',[]);if(!saved.some(x=>x.id===selected.id)){saved.push({...selected,savedAt:new Date().toISOString()});safeSet('earnova_work',saved)}closeModal();alert('Opportunity saved to My Work on this device. This does not submit an application or create a contract.')}
-function renderWork(){let a=safeGet('earnova_work',[]),el=document.getElementById('workList');el.innerHTML=a.length?`<div class="table-wrap"><table><thead><tr><th>Opportunity</th><th>Type</th><th>Demo amount</th><th>Action</th></tr></thead><tbody>${a.map(x=>`<tr><td><b>${x.title}</b><br><span class="muted">${x.company}</span></td><td>${x.type}</td><td>${x.price}</td><td><button class="btn danger" onclick="removeWork(${x.id})">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>No saved opportunities yet</b>Explore the marketplace and save an opportunity to see it here.</div>'}
-function removeWork(id){safeSet('earnova_work',safeGet('earnova_work',[]).filter(x=>x.id!==id));renderWork()}
-function academyInfo(name){alert(name+'\\n\\n1. Understand the skill\\n2. Practise with a small project\\n3. Build a portfolio sample\\n4. Learn client communication\\n\\nFull lessons will be added in a future release.')}
-function loadProfile(){let p=safeGet('earnova_profile',{});document.getElementById('displayName').value=p.name||'Jamshed Ali';document.getElementById('skill').value=p.skill||'Law student · Content creator';document.getElementById('bio').value=p.bio||'Building EARNOVA to expand access to skills and genuine opportunities.'}
-function saveProfile(){safeSet('earnova_profile',{name:document.getElementById('displayName').value.trim(),skill:document.getElementById('skill').value.trim(),bio:document.getElementById('bio').value.trim()});document.getElementById('profileMsg').textContent='Saved on this device.'}
-function loadFounder(){let f=safeGet('earnova_founder',{});document.getElementById('platformName').value=f.platformName||'EARNOVA';document.getElementById('founderName').value=f.founderName||'Jamshed Ali';document.getElementById('founderCountry').value=f.country||'Pakistan';document.getElementById('platformMission').value=f.mission||'Connect people with genuine work opportunities, practical learning and fair access to digital skills worldwide.';document.getElementById('contactEmail').value=f.email||'';document.getElementById('visionPreview').textContent=document.getElementById('platformMission').value}
-function saveFounder(){let f={platformName:document.getElementById('platformName').value.trim(),founderName:document.getElementById('founderName').value.trim(),country:document.getElementById('founderCountry').value.trim(),mission:document.getElementById('platformMission').value.trim(),email:document.getElementById('contactEmail').value.trim()};safeSet('earnova_founder',f);document.getElementById('visionPreview').textContent=f.mission;document.getElementById('founderMsg').textContent='Saved on this device.'}
-document.getElementById('homeCards').innerHTML=items.slice(0,2).map(card).join('');renderListings();
+const $=id=>document.getElementById(id);
+function get(key){try{return JSON.parse(localStorage.getItem("earnova_"+key)||"[]")}catch(e){return []}}
+function put(key,data){localStorage.setItem("earnova_"+key,JSON.stringify(data))}
+function show(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="founder")dashboard();
+ window.scrollTo(0,0);
+}
+function saveForm(form,key,msg){
+ form.addEventListener("submit",function(e){
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(form).entries());
+  data.date=new Date().toLocaleString();
+  const records=get(key);
+  records.push(data);
+  put(key,records);
+  $(msg).innerHTML='<div class="success">Your information has been saved on this device. Thank you.</div>';
+  form.reset();
+ });
+}
+saveForm($("helpForm"),"help","helpMsg");
+saveForm($("volForm"),"vol","volMsg");
+function dashboard(){
+ const h=get("help"),v=get("vol");
+ $("hc").textContent=h.length;$("vc").textContent=v.length;
+ $("helpList").innerHTML=h.length?h.map((x,i)=>`<div class="item"><b>${i+1}. ${escapeHTML(x.name)}</b><p>${escapeHTML(x.city)} · ${escapeHTML(x.type)}</p><p>${escapeHTML(x.details)}</p><small>${escapeHTML(x.date)}</small></div>`).join(""):"<p class='muted'>No local requests yet.</p>";
+ $("volList").innerHTML=v.length?v.map((x,i)=>`<div class="item"><b>${i+1}. ${escapeHTML(x.name)}</b><p>${escapeHTML(x.city)} · ${escapeHTML(x.skill)}</p><small>${escapeHTML(x.date)}</small></div>`).join(""):"<p class='muted'>No local volunteer entries yet.</p>";
+}
+function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function exportData(){
+ const data={helpRequests:get("help"),volunteers:get("vol")};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="earnova-records.json";a.click();URL.revokeObjectURL(a.href);
+}
+function clearData(){
+ if(confirm("Delete all help and volunteer records saved in this browser?")){
+  put("help",[]);put("vol",[]);dashboard();
+ }
+}
 </script>
 </body>
 </html>
