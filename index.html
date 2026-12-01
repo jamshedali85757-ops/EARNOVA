@@ -48,11 +48,16 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </div></div></section>
 
 <section class="section" id="study"><div class="container">
-<div class="section-title"><h2>Study Studio</h2><p>Create a useful study structure for any subject. Free tools are available below.</p></div>
+<div class="section-title"><h2>Study Studio</h2><p>Choose from school, college, university and professional subjects. Free study-planning tools work without a paid API.</p></div>
 <div class="workspace">
 <div class="panel no-print">
 <h3>Build Your Study Draft</h3><p class="muted">Enter your topic and select what you need.</p>
-<div class="field"><label for="subject">Subject</label><select id="subject"><option>Introduction to Law</option><option>Constitutional Law</option><option>Criminal Law</option><option>Contract Law</option><option>Political Science</option><option>Functional English</option><option>Islamic Studies</option><option>Pakistan Studies</option><option>Information and Communication Technology</option><option>Other Subject</option></select></div>
+<div class="field"><label for="subject">Subject</label><select id="subject">
+<optgroup label="Law & Legal Studies"><option>Introduction to Law</option><option>Constitutional Law</option><option>Criminal Law</option><option>Contract Law</option><option>Jurisprudence</option><option>Legal System of Pakistan</option><option>Family Law</option><option>Evidence Law</option><option>International Law</option><option>Political Science</option></optgroup>
+<optgroup label="School Subjects"><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Computer Studies</option><option>English</option><option>Urdu</option><option>Sindhi</option><option>Pakistan Studies</option><option>Islamic Studies</option><option>General Science</option><option>Social Studies</option></optgroup>
+<optgroup label="College & University"><option>Functional English</option><option>English Literature</option><option>Accounting</option><option>Economics</option><option>Business Studies</option><option>Statistics</option><option>Computer Science</option><option>Information Technology</option><option>Programming</option><option>Education</option><option>Psychology</option><option>Sociology</option><option>History</option><option>Geography</option><option>Philosophy</option><option>Commerce</option><option>Pre-Medical</option><option>Pre-Engineering</option></optgroup>
+<optgroup label="Professional & Other"><option>Medical & Health Sciences</option><option>Engineering</option><option>Business Administration</option><option>Communication Skills</option><option>General Studies</option><option>Other Subject</option></optgroup>
+</select></div>
 <div class="field"><label for="topic">Topic / Question</label><textarea id="topic" placeholder="Example: Define law and explain its nature..."></textarea></div>
 <div class="two">
 <div class="field"><label for="format">Material type</label><select id="format"><option value="Assignment">Assignment</option><option value="Presentation">Presentation</option><option value="Study Notes">Study Notes</option><option value="Exam Preparation">Exam Preparation</option><option value="Concept Explanation">Concept Explanation</option></select></div>
@@ -64,7 +69,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </div>
 <div class="field"><label for="extra">Teacher instructions (optional)</label><input id="extra" placeholder="e.g. 6 slides, include examples, 3 pages"></div>
 <button class="btn primary" id="make" style="width:100%">Create Free Study Draft</button>
-<p class="hint">This free tool creates a structured outline and a ready-to-use AI prompt. It does not generate live AI answers yet.</p>
+<p class="hint">Free mode creates a topic-specific study structure and a prompt you can copy into an AI assistant. No paid API or automatic live AI answers are connected.</p>
 </div>
 <div class="result" id="result"><div class="result-head"><h3>Your Study Workspace</h3><span class="pill">FREE TOOL</span></div><div class="empty"><strong>Ready to learn?</strong>Enter a topic and create your first study draft.</div></div>
 </div></div></section>
@@ -72,7 +77,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <section class="section" id="plans"><div class="container">
 <div class="section-title"><h2>Simple Learning Plans</h2><p>Start free. Premium options can be introduced when ready.</p></div>
 <div class="plans">
-<div class="plan"><span class="label">FREE PLAN</span><h3>Start Learning</h3><div class="price">Free</div><ul><li>Basic assignment and presentation outlines</li><li>Study notes and exam preparation structures</li><li>English, Urdu and Sindhi prompt support</li><li>Copy and print your drafts</li></ul></div>
+<div class="plan"><span class="label">FREE PLAN</span><h3>Start Learning</h3><div class="price">Free</div><ul><li>Basic assignment and presentation outlines</li><li>Study notes and exam preparation structures</li><li>English, Urdu and Sindhi prompt support</li><li>Subject selection across school, college and university fields</li><li>Copy and print your drafts</li></ul></div>
 <div class="plan premium"><span class="label">30-DAY FREE TRIAL</span><h3>Advanced Study</h3><div class="price">First 30 Days Free</div><ul><li>Long-form assignment assistance</li><li>Detailed presentation content and speaker notes</li><li>Advanced subject explanations and practice questions</li><li>Expanded study and revision tools</li></ul><p class="hint">First 30 days: Premium trial access is free. After the trial, basic tools remain free and premium features require a clearly disclosed paid subscription. No automatic charge without the student's consent.</p></div>
 </div></div></section>
 
