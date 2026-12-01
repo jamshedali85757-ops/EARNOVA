@@ -1,262 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<title>EARNOVA | Digital Services</title>
-<meta name="description" content="EARNOVA provides professional CV design, presentations, document formatting and social media design services.">
+<title>EARNOVA | AI Education & Digital Services</title>
+<meta name="description" content="EARNOVA helps students prepare assignments, presentations, study notes and understand difficult subjects in English, Urdu and Sindhi.">
 <style>
-:root {
-  --bg:#071426;
-  --panel:#10233b;
-  --panel2:#142b46;
-  --gold:#f4bd55;
-  --white:#f7f9fc;
-  --muted:#aab8ca;
-  --line:#263b54;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--white);
-  line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-.container{width:min(1100px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:10;
-  background:rgba(7,20,38,.96);
-  border-bottom:1px solid var(--line);
-}
-.nav{
-  min-height:70px;display:flex;align-items:center;
-  justify-content:space-between;gap:15px;
-}
-.logo{font-size:25px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--gold)}
-nav{display:flex;gap:22px;align-items:center}
-nav a{font-size:14px;color:var(--muted)}
-nav a:hover{color:var(--gold)}
-.menu-btn{
-  display:none;background:none;border:1px solid var(--line);
-  color:white;padding:8px 12px;border-radius:8px;font-size:20px;
-}
-.hero{padding:85px 0 75px;text-align:center}
-.eyebrow{
-  display:inline-block;border:1px solid #66502d;
-  color:var(--gold);padding:7px 14px;border-radius:30px;
-  font-size:12px;letter-spacing:1.5px;margin-bottom:20px;
-}
-h1{font-size:clamp(38px,7vw,66px);line-height:1.1;margin-bottom:20px}
-h1 span{color:var(--gold)}
-.hero p{
-  max-width:650px;margin:0 auto 28px;color:var(--muted);
-  font-size:17px;
-}
-.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.btn{
-  display:inline-block;padding:13px 22px;border-radius:9px;
-  font-weight:bold;font-size:14px;transition:.2s;
-}
-.btn:hover{transform:translateY(-2px)}
-.primary{background:var(--gold);color:#18202b}
-.secondary{border:1px solid #53677f;color:white}
-.section{padding:65px 0}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:32px;margin-bottom:8px}
-.section-title p{color:var(--muted)}
-.grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
-}
-.service{
-  background:var(--panel);border:1px solid var(--line);
-  padding:25px;border-radius:15px;
-}
-.service .symbol{font-size:30px;margin-bottom:12px}
-.service h3{font-size:20px;margin-bottom:8px}
-.service p{color:var(--muted);font-size:14px;margin-bottom:18px}
-.order-link{color:var(--gold);font-weight:bold;font-size:14px}
-.order-link:hover{text-decoration:underline}
-.about{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:17px;padding:30px;
-}
-.about p{color:var(--muted);margin-top:10px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
-.step{
-  padding:20px;background:var(--panel2);
-  border-radius:12px;border:1px solid var(--line);
-}
-.step strong{display:block;color:var(--gold);margin-bottom:7px}
-.step p{font-size:14px;color:var(--muted)}
-.contact{
-  text-align:center;background:linear-gradient(135deg,#142b46,#0d1d32);
-  border:1px solid var(--line);border-radius:18px;padding:45px 20px;
-}
-.contact p{color:var(--muted);margin:12px auto 22px;max-width:550px}
-.number{display:block;color:var(--gold);margin-top:17px;font-weight:bold}
-footer{
-  border-top:1px solid var(--line);padding:25px 0;
-  color:var(--muted);font-size:13px;text-align:center;margin-top:60px;
-}
-footer strong{color:var(--gold)}
-@media(max-width:650px){
-  .menu-btn{display:block}
-  nav{
-    display:none;position:absolute;top:70px;left:0;width:100%;
-    background:#0b1b30;padding:20px;
-    flex-direction:column;border-bottom:1px solid var(--line);
-  }
-  nav.open{display:flex}
-  .grid,.steps{grid-template-columns:1fr}
-  .hero{padding:65px 0 55px}
-  .section{padding:48px 0}
-  .section-title h2{font-size:27px}
-}
+:root{--bg:#071426;--panel:#10233b;--panel2:#142b46;--gold:#f4bd55;--white:#f7f9fc;--muted:#aab8ca;--line:#263b54;--green:#9fe0bb}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.65}a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:30;background:rgba(7,20,38,.97);border-bottom:1px solid var(--line)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--gold)}nav{display:flex;gap:20px;align-items:center}nav a{font-size:14px;color:var(--muted)}nav a:hover{color:var(--gold)}.menu-btn{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:8px;font-size:20px}
+.hero{padding:78px 0 65px;text-align:center;background:radial-gradient(ellipse at top,#183453 0,transparent 65%)}.eyebrow{display:inline-block;border:1px solid #66502d;color:var(--gold);padding:7px 14px;border-radius:30px;font-size:12px;letter-spacing:1.5px;margin-bottom:18px}.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.1;margin-bottom:18px}.hero h1 span{color:var(--gold)}.hero p{max-width:760px;margin:0 auto 22px;color:var(--muted);font-size:17px}.byline{font-size:14px;color:#dce4ee;margin:15px 0 23px}.byline strong{color:var(--gold)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:12px 19px;border-radius:9px;font-weight:bold;font-size:14px;border:0;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--gold);color:#18202b}.secondary{border:1px solid #53677f;color:white;background:transparent}.section{padding:58px 0}.section-title{text-align:center;margin-bottom:28px}.section-title h2{font-size:30px;margin-bottom:6px}.section-title p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.service,.feature,.panel,.result,.about{background:var(--panel);border:1px solid var(--line);padding:21px;border-radius:15px}.service .symbol,.feature .symbol{font-size:28px;margin-bottom:8px}.service h3,.feature h3{font-size:18px;margin-bottom:6px}.service p,.feature p{color:var(--muted);font-size:14px;margin-bottom:12px}.order-link{color:var(--gold);font-weight:bold;font-size:14px}
+.workspace{display:grid;grid-template-columns:.9fr 1.1fr;gap:17px;align-items:start}.panel h3{margin-bottom:4px}.muted{color:var(--muted);font-size:13px}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px;color:#e2eaf4}.field input,.field select,.field textarea{width:100%;border:1px solid #3a526e;border-radius:9px;background:#08182b;color:white;padding:11px;font:inherit;outline:none}.field textarea{min-height:85px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field select option{background:#10233b}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{min-height:310px}.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.pill{font-size:11px;border:1px solid #38664f;color:var(--green);border-radius:20px;padding:3px 9px}.empty{text-align:center;color:var(--muted);padding:55px 10px}.empty strong{display:block;color:white;font-size:18px}.output h2{font-size:23px;color:var(--gold);margin:0 0 5px}.output h4{font-size:16px;color:#f6d18b;margin:18px 0 5px}.output p,.output li{color:#d7e0eb;margin:5px 0}.output ul,.output ol{padding-left:22px}.meta{font-size:12px;color:var(--muted);margin-bottom:12px}.notice{background:#182b42;border-left:3px solid var(--gold);padding:10px 12px;margin-top:15px;border-radius:0 8px 8px 0;font-size:13px;color:#dce5ef}.toolrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.toolrow .btn{padding:10px 13px}.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:15px}.plan{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:15px}.plan h3{font-size:20px}.plan .price{font-size:24px;color:var(--gold);font-weight:800;margin:8px 0}.plan ul{padding-left:20px;color:var(--muted);font-size:14px}.plan li{margin:5px 0}.plan.premium{border-color:#806332}.label{display:inline-block;color:var(--gold);font-size:11px;letter-spacing:1px;border:1px solid #66502d;border-radius:20px;padding:3px 9px;margin-bottom:8px}
+.about p{color:var(--muted);margin-top:10px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.step{padding:17px;background:var(--panel2);border-radius:12px;border:1px solid var(--line)}.step strong{display:block;color:var(--gold);margin-bottom:6px}.step p{font-size:13px}
+.contact{text-align:center;background:linear-gradient(135deg,#142b46,#0d1d32);border:1px solid var(--line);border-radius:18px;padding:38px 18px}.contact p{color:var(--muted);margin:10px auto 20px;max-width:600px}.number{display:block;color:var(--gold);margin-top:15px;font-weight:bold}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;text-align:center;margin-top:45px}footer strong{color:var(--gold)}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.menu-btn{display:block}nav{display:none;position:absolute;top:70px;left:0;width:100%;background:#0b1b30;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.grid,.steps,.plans{grid-template-columns:1fr}.hero{padding:58px 0 48px}.section{padding:43px 0}.section-title h2{font-size:26px}.two{grid-template-columns:1fr}}
+@media print{body{background:white;color:#111}.no-print,header,.hero,#services,#plans,#about,#contact,footer{display:none!important}.section{padding:0}.workspace{display:block}.panel{display:none}.result{background:white;color:#111;border:0}.output p,.output li,.meta{color:#222}.output h2,.output h4{color:#111}.result-head{display:none}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="container nav">
-    <a class="logo" href="#home">EAR<span>NOVA</span></a>
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-    <nav id="navigation">
-      <a href="#home" onclick="closeMenu()">Home</a>
-      <a href="#services" onclick="closeMenu()">Services</a>
-      <a href="#about" onclick="closeMenu()">About</a>
-      <a href="#contact" onclick="closeMenu()">Contact</a>
-    </nav>
-  </div>
-</header>
-
+<header><div class="container nav">
+<a class="logo" href="#home">EAR<span>NOVA</span></a>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+<nav id="navigation"><a href="#home" onclick="closeMenu()">Home</a><a href="#services" onclick="closeMenu()">Services</a><a href="#study" onclick="closeMenu()">Study Studio</a><a href="#plans" onclick="closeMenu()">Plans</a><a href="#about" onclick="closeMenu()">About</a><a href="#contact" onclick="closeMenu()">Contact</a></nav>
+</div></header>
 <main>
-<section class="hero" id="home">
-  <div class="container">
-    <span class="eyebrow">WELCOME TO EARNOVA</span>
-    <h1>Turn Your Ideas Into <span>Professional Work.</span></h1>
-    <p>
-      Quality digital services for students, professionals
-      and businesses. Simple process, personal support and
-      work made with care.
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="#services">Explore Services</a>
-      <a class="btn secondary" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20want%20to%20know%20about%20your%20services.">Contact on WhatsApp</a>
-    </div>
-  </div>
-</section>
+<section class="hero" id="home"><div class="container">
+<span class="eyebrow">LEARN • UNDERSTAND • ACHIEVE</span>
+<h1>Make Learning <span>Clearer.</span></h1>
+<p>EARNOVA is growing into an education and digital-services platform. Prepare study drafts, organize presentations and understand difficult topics in English, Urdu and Sindhi.</p>
+<div class="byline">An initiative by <strong>Jamshaid Ali Shar</strong></div>
+<div class="actions"><a class="btn primary" href="#study">Open Study Studio</a><a class="btn secondary" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20want%20to%20know%20about%20your%20services.">Contact EARNOVA</a></div>
+</div></section>
 
-<section class="section" id="services">
-  <div class="container">
-    <div class="section-title">
-      <h2>Our Services</h2>
-      <p>Choose a service and contact us for your requirements.</p>
-    </div>
+<section class="section" id="services"><div class="container">
+<div class="section-title"><h2>Education & Digital Services</h2><p>LLB-focused learning, with support for other subjects too.</p></div>
+<div class="grid">
+<article class="service"><div class="symbol">⚖️</div><h3>LLB Learning</h3><p>Legal concepts, Pakistani law topics, legal terminology and exam preparation.</p><a class="order-link" href="#study">Start learning →</a></article>
+<article class="service"><div class="symbol">📝</div><h3>Assignments & Notes</h3><p>Organize academic answers, short notes, definitions and revision material.</p><a class="order-link" href="#study">Create a draft →</a></article>
+<article class="service"><div class="symbol">📊</div><h3>Presentations</h3><p>Plan a clear slide-by-slide classroom presentation with speaking points.</p><a class="order-link" href="#study">Make a presentation →</a></article>
+<article class="service"><div class="symbol">🌐</div><h3>English, Urdu & Sindhi</h3><p>Understand difficult ideas in accessible language while preserving key terms.</p><a class="order-link" href="#study">Choose language →</a></article>
+<article class="service"><div class="symbol">📄</div><h3>CV & Resume Design</h3><p>Clean, professional CV formatting for job applications and career opportunities.</p><a class="order-link" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20need%20CV%20or%20resume%20design.">Order / Get a Quote →</a></article>
+<article class="service"><div class="symbol">🎨</div><h3>Document & Social Designs</h3><p>Document formatting and social media design services for students and small businesses.</p><a class="order-link" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20need%20document%20formatting%20or%20social%20media%20design.">Contact us →</a></article>
+</div></div></section>
 
-    <div class="grid">
-      <article class="service">
-        <div class="symbol">📄</div>
-        <h3>CV & Resume Design</h3>
-        <p>Clean, professional CV formatting for job applications and career opportunities.</p>
-        <a class="order-link" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20need%20CV%20or%20resume%20design.">Order / Get a Quote →</a>
-      </article>
+<section class="section" id="study"><div class="container">
+<div class="section-title"><h2>Study Studio</h2><p>Create a useful study structure for any subject. Free tools are available below.</p></div>
+<div class="workspace">
+<div class="panel no-print">
+<h3>Build Your Study Draft</h3><p class="muted">Enter your topic and select what you need.</p>
+<div class="field"><label for="subject">Subject</label><select id="subject"><option>Introduction to Law</option><option>Constitutional Law</option><option>Criminal Law</option><option>Contract Law</option><option>Political Science</option><option>Functional English</option><option>Islamic Studies</option><option>Pakistan Studies</option><option>Information and Communication Technology</option><option>Other Subject</option></select></div>
+<div class="field"><label for="topic">Topic / Question</label><textarea id="topic" placeholder="Example: Define law and explain its nature..."></textarea></div>
+<div class="two">
+<div class="field"><label for="format">Material type</label><select id="format"><option value="Assignment">Assignment</option><option value="Presentation">Presentation</option><option value="Study Notes">Study Notes</option><option value="Exam Preparation">Exam Preparation</option><option value="Concept Explanation">Concept Explanation</option></select></div>
+<div class="field"><label for="language">Explanation language</label><select id="language"><option>English + Urdu + Sindhi</option><option>English + Urdu</option><option>English + Sindhi</option><option>English only</option></select></div>
+</div>
+<div class="two">
+<div class="field"><label for="level">Study level</label><select id="level"><option>LLB / University</option><option>College</option><option>School</option><option>Beginner</option></select></div>
+<div class="field"><label for="length">Length</label><select id="length"><option>Short and clear</option><option>Medium detail</option><option>Detailed</option></select></div>
+</div>
+<div class="field"><label for="extra">Teacher instructions (optional)</label><input id="extra" placeholder="e.g. 6 slides, include examples, 3 pages"></div>
+<button class="btn primary" id="make" style="width:100%">Create Free Study Draft</button>
+<p class="hint">This free tool creates a structured outline and a ready-to-use AI prompt. It does not generate live AI answers yet.</p>
+</div>
+<div class="result" id="result"><div class="result-head"><h3>Your Study Workspace</h3><span class="pill">FREE TOOL</span></div><div class="empty"><strong>Ready to learn?</strong>Enter a topic and create your first study draft.</div></div>
+</div></div></section>
 
-      <article class="service">
-        <div class="symbol">📊</div>
-        <h3>Presentations</h3>
-        <p>Organized and attractive PowerPoint presentations for education and business.</p>
-        <a class="order-link" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20need%20a%20presentation.">Order / Get a Quote →</a>
-      </article>
+<section class="section" id="plans"><div class="container">
+<div class="section-title"><h2>Simple Learning Plans</h2><p>Start free. Premium options can be introduced when ready.</p></div>
+<div class="plans">
+<div class="plan"><span class="label">FREE PLAN</span><h3>Start Learning</h3><div class="price">Free</div><ul><li>Basic assignment and presentation outlines</li><li>Study notes and exam preparation structures</li><li>English, Urdu and Sindhi prompt support</li><li>Copy and print your drafts</li></ul></div>
+<div class="plan premium"><span class="label">30-DAY FREE TRIAL</span><h3>Advanced Study</h3><div class="price">First 30 Days Free</div><ul><li>Long-form assignment assistance</li><li>Detailed presentation content and speaker notes</li><li>Advanced subject explanations and practice questions</li><li>Expanded study and revision tools</li></ul><p class="hint">First 30 days: Premium trial access is free. After the trial, basic tools remain free and premium features require a clearly disclosed paid subscription. No automatic charge without the student's consent.</p></div>
+</div></div></section>
 
-      <article class="service">
-        <div class="symbol">📝</div>
-        <h3>Document Formatting</h3>
-        <p>Typing, editing, formatting and professional arrangement of documents.</p>
-        <a class="order-link" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20need%20document%20formatting.">Order / Get a Quote →</a>
-      </article>
+<section class="section" id="about"><div class="container">
+<div class="section-title"><h2>Our Purpose</h2><p>Build skills, improve understanding and create opportunity.</p></div>
+<div class="about"><h3>About EARNOVA</h3><p>EARNOVA is an independent digital-services and education initiative. We aim to make learning resources easier to understand, especially for students who benefit from English alongside Urdu or Sindhi explanations. Our first education focus is LLB, with support for other subjects.</p><p><strong>Founder:</strong> Jamshaid Ali Shar</p><div class="steps"><div class="step"><strong>01 — Understand</strong><p>Learn the basic concept before memorizing details.</p></div><div class="step"><strong>02 — Prepare</strong><p>Organize your own notes, assignments and presentations.</p></div><div class="step"><strong>03 — Improve</strong><p>Check facts, practise and build confidence.</p></div></div><div class="notice">Academic integrity: use study drafts to learn and prepare your own work. Always verify legal provisions, case names and references with prescribed textbooks and official sources.</div></div>
+</div></section>
 
-      <article class="service">
-        <div class="symbol">🎨</div>
-        <h3>Social Media Designs</h3>
-        <p>Creative post designs for social media pages, promotions and small businesses.</p>
-        <a class="order-link" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20need%20social%20media%20designs.">Order / Get a Quote →</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <div class="container">
-    <div class="section-title">
-      <h2>How EARNOVA Works</h2>
-      <p>Clear communication from your first message to delivery.</p>
-    </div>
-    <div class="about">
-      <h3>Our Purpose</h3>
-      <p>
-        EARNOVA is an independent digital services initiative.
-        Our first goal is to provide useful, affordable digital
-        work and build a trusted business. Our long-term vision
-        is to grow into an initiative that can support people
-        in need through transparent welfare projects.
-      </p>
-      <div class="steps">
-        <div class="step">
-          <strong>01 — Contact</strong>
-          <p>Tell us what you need through WhatsApp.</p>
-        </div>
-        <div class="step">
-          <strong>02 — Confirm</strong>
-          <p>Discuss requirements, price and delivery time before starting.</p>
-        </div>
-        <div class="step">
-          <strong>03 — Delivery</strong>
-          <p>Receive your completed work through an agreed method.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="contact">
-  <div class="container">
-    <div class="contact">
-      <h2>Let's Work Together</h2>
-      <p>
-        Have a project or need one of our services?
-        Send us a message. We will discuss your requirements
-        and provide a quote.
-      </p>
-      <a class="btn primary" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20want%20to%20discuss%20a%20project.">
-        Chat on WhatsApp
-      </a>
-      <span class="number">WhatsApp: +92 371 1189255</span>
-    </div>
-  </div>
-</section>
+<section class="section" id="contact"><div class="container"><div class="contact">
+<h2>Let's Learn & Build Together</h2><p>Questions about EARNOVA education tools or our digital services? Contact us directly.</p>
+<a class="btn primary" href="https://wa.me/923711189255?text=Hello%20EARNOVA%2C%20I%20want%20to%20discuss%20your%20education%20or%20digital%20services.">Chat on WhatsApp</a>
+<span class="number">WhatsApp: +92 371 1189255</span>
+</div></div></section>
 </main>
-
-<footer>
-  <div class="container">
-    <p><strong>EARNOVA</strong> — Build Skills. Create Income. Change Lives.</p>
-    <p>© <span id="year"></span> EARNOVA. All rights reserved.</p>
-  </div>
-</footer>
+<footer><div class="container"><p><strong>EARNOVA</strong> — Learn Better. Build Your Future.</p><p>Education initiative by Jamshaid Ali Shar</p><p>© <span id="year"></span> EARNOVA. All rights reserved.</p></div></footer>
 
 <script>
-function toggleMenu(){
-  document.getElementById("navigation").classList.toggle("open");
+function toggleMenu(){document.getElementById('navigation').classList.toggle('open')}
+function closeMenu(){document.getElementById('navigation').classList.remove('open')}
+const el=id=>document.getElementById(id);
+let currentPrompt='',currentDraft='';
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildPrompt(s,t,f,l,level,len,extra){
+return `Act as a careful university teaching assistant. Prepare ${f} material for "${s}" on this exact topic/question: "${t}". Study level: ${level}. Desired length: ${len}. Language: ${l}. Teacher instructions: ${extra||'None'}.
+Teach the underlying concept first in beginner-friendly language. Preserve accurate academic terminology. For LLB topics, distinguish legislation, legal principles, cases and opinions. Never invent statutory sections, case names, quotations or citations; clearly mark anything that needs verification. Organize the requested ${f} with headings and examples. Give English content and separate simple Urdu and Sindhi explanations as selected. Include likely exam question variations, common mistakes and a short recap where suitable. End with sources or textbook topics to verify; do not fabricate references. Help the student understand and prepare their own original work.`;
 }
-function closeMenu(){
-  document.getElementById("navigation").classList.remove("open");
+function sectionsFor(f){
+if(f==='Assignment')return [['1. Introduction','Introduce the topic and explain its importance.'],['2. Meaning and Definition','Give the accepted meaning and verify exact definitions from your prescribed textbook or official source.'],['3. Main Discussion','Explain the relevant principles, elements or features in a logical order.'],['4. Examples / Application','Add a practical example and connect it to the topic.'],['5. Analysis','Discuss the significance or relevant issue required by the question.'],['6. Conclusion','Summarize the main points in your own words.'],['References','List only the books, legislation, cases or official sources you actually consulted.']];
+if(f==='Presentation')return [['Slide 1 — Title','Topic, subject, student name and class.'],['Slide 2 — Introduction','Introduce the topic and explain why it matters.'],['Slide 3 — Meaning / Definition','Explain the central concept and important terminology.'],['Slide 4 — Main Points','Present the key principles in short bullet points.'],['Slide 5 — Example','Give a clear practical example.'],['Slide 6 — Analysis','Explain the importance and one relevant issue.'],['Slide 7 — Conclusion','Summarize the main learning points.'],['Slide 8 — References','List the sources actually used.']];
+if(f==='Study Notes')return [['Core Concept','Explain the topic in one or two clear sentences.'],['Important Terms','List key terms and accurate definitions.'],['Key Points','Break the topic into short revision points.'],['Example','Add a simple example.'],['Quick Revision','Write a three-line recap and five keywords.']];
+if(f==='Exam Preparation')return [['Concept First','Identify what the question is really testing.'],['Answer Structure','Introduction → definition → explanation → example or authority → conclusion.'],['Question Variations','Prepare direct, indirect, comparison and application-based versions.'],['Common Mistakes','Avoid irrelevant detail and unverified legal references.'],['Self-Test','Write an answer without looking at notes, then check it.']];
+return [['Simple Meaning','Explain the idea in everyday language.'],['Academic Explanation','Give the accurate subject-specific explanation.'],['Step-by-Step Breakdown','Explain each important part in order.'],['Practical Example','Use a realistic example.'],['Check Understanding','Add three short questions to test understanding.']];
 }
-document.getElementById("year").textContent = new Date().getFullYear();
+function createDraft(){
+let s=el('subject').value,t=el('topic').value.trim(),f=el('format').value,l=el('language').value,level=el('level').value,len=el('length').value,extra=el('extra').value.trim();
+if(!t){alert('Please enter your topic or question.');el('topic').focus();return}
+currentPrompt=buildPrompt(s,t,f,l,level,len,extra);
+let blocks=sectionsFor(f),out=`<div class="result-head"><h3>Study Draft</h3><span class="pill">FREE DRAFT</span></div><div class="output"><h2>${esc(t)}</h2><div class="meta">${esc(s)} · ${esc(f)} · ${esc(level)} · ${esc(l)}</div><p><strong>Prepared for:</strong> Jamshaid Ali Shar</p><p><strong>Learning goal:</strong> Understand this topic clearly and prepare accurate study material.</p>`;
+blocks.forEach(([h,p])=>out+=`<h4>${esc(h)}</h4><p>${esc(p)}</p>`);
+out+=`<h4>Language Learning Guide</h4><ul><li><strong>English:</strong> Prepare the formal academic answer with correct terminology.</li><li><strong>Urdu:</strong> Explain the same idea in simple everyday Urdu.</li><li><strong>Sindhi:</strong> Explain the same idea in clear, natural Sindhi.</li></ul><div class="notice"><strong>Important:</strong> This is a structured outline, not a completed AI-generated answer. Use the AI prompt button to request fuller content from an AI assistant, then verify facts and references.</div></div><div class="toolrow no-print"><button class="btn primary" onclick="copyDraft()">Copy Outline</button><button class="btn secondary" onclick="copyPrompt()">Copy AI Prompt</button><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div>`;
+el('result').innerHTML=out;currentDraft=el('result').querySelector('.output').innerText;
+}
+async function copyText(value){try{await navigator.clipboard.writeText(value);alert('Copied successfully.')}catch(e){let x=document.createElement('textarea');x.value=value;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();alert('Copied successfully.')}}
+function copyDraft(){copyText(currentDraft)}function copyPrompt(){copyText(currentPrompt)}
+el('make').addEventListener('click',createDraft);el('year').textContent=new Date().getFullYear();
 </script>
-
-</body>
-</html>
+</body></html>
