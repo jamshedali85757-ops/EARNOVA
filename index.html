@@ -320,5 +320,39 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
   });
 })();
 </script>
+<!-- Firebase Login System - OK Wala -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyAf3IBW8dWuvjXmBxYwkejBYxsb5wJCiZI",
+  authDomain: "planning-with-ai-b4626.firebaseapp.com",
+  projectId: "planning-with-ai-b4626",
+  storageBucket: "planning-with-ai-b4626.firebasestorage.app",
+  messagingSenderId: "782913073144",
+  appId: "1:782913073144:web:f87b8001e42bc49cb4f00d"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.signupUser = function(){
+  let email = prompt("Apna Email likho:");
+  let pass = prompt("Password likho (6 se zyada):");
+  if(!email || !pass) return;
+  createUserWithEmailAndPassword(auth, email, pass)
+  .then(()=>{ alert("Account ban gaya! Mubarak ho"); })
+  .catch((e)=>{ alert(e.message); });
+}
+
+window.loginUser = function(){
+  let email = prompt("Apna Email likho:");
+  let pass = prompt("Apna Password likho:");
+  if(!email || !pass) return;
+  signInWithEmailAndPassword(auth, email, pass)
+  .then(()=>{ alert("Login ho gaya! Welcome"); })
+  .catch((e)=>{ alert(e.message); });
+}
+</script>
 </body></html>
