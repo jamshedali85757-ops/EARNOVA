@@ -320,17 +320,24 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
   });
 })();
 </script>
-<!-- EARNOVA STUDY SYSTEM - DIRECT IN ACCOUNT -->
+<!-- EARNOVA STUDY SYSTEM - ONLY STUDENTS -->
 <div id="studySystem" style="display:none;position:fixed;inset:0;background:#0a1526;z-index:99999;overflow:auto;padding:16px">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<h2 style="color:#fff">EARN<span style="color:#f5c86b">OVA</span> STUDY SYSTEM</h2>
+<h2 style="color:#fff">EARN<span style="color:#f5c86b">OVA</span> <small style="font-size:11px;color:#a8b8d1">STUDENT</small></h2>
 <button onclick="document.getElementById('studySystem').style.display='none'" style="width:40px;background:#f5c86b;color:#000;font-weight:900;border:none;border-radius:10px;padding:10px">X</button>
 </div>
 
-<div style="background:linear-gradient(135deg,#f5c86b,#ff9a3d);color:#000;padding:16px;border-radius:16px;margin:14px 0">
-<h3>👨‍🏫 Teacher Mode</h3>
-<p style="font-size:13px">Class Code: <b id="myClassCode">ICT-10A</b></p>
-<button onclick="let c=prompt('Class Code likho:');if(c){document.getElementById('myClassCode').innerText=c;alert('Class Ban Gayi: '+c)}" style="background:#000;color:#f5c86b;border:none;padding:10px;border-radius:10px;font-weight:800;width:100%;margin-top:8px">Create Class</button>
+<!-- ACCOUNT INFO + LOGOUT -->
+<div style="background:#13233f;padding:16px;border-radius:16px;margin:14px 0;border:1px solid #f5c86b">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:50px;height:50px;background:#f5c86b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#000" id="accAvatar">S</div>
+<div style="flex:1">
+<b id="accName" style="color:#fff;font-size:16px">Student</b><br>
+<small id="accEmail" style="color:#a8b8d1">student@earnovalaw.com</small><br>
+<small style="color:#22c55e">● Online • Student Account</small>
+</div>
+</div>
+<button onclick="doLogout()" style="width:100%;padding:11px;background:#ff4d4d;color:#fff;border:none;border-radius:12px;font-weight:800;margin-top:12px">🚪 Logout</button>
 </div>
 
 <div style="background:#13233f;padding:16px;border-radius:16px;margin-bottom:12px">
@@ -341,7 +348,7 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
 
 <div style="background:#13233f;padding:16px;border-radius:16px;margin-bottom:12px">
 <h3 style="color:#f5c86b">📚 Assignment Add Karo</h3>
-<input id="sTitle" placeholder="Assignment ka naam" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
+<input id="sTitle" placeholder="Assignment ka naam - e.g. ICT Chapter 3" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
 <input id="sDate" type="date" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
 <button onclick="addStudy()" style="width:100%;padding:12px;background:#f5c86b;border:none;border-radius:12px;font-weight:800">+ Assignment Add Karo</button>
 <div id="studyList" style="margin-top:12px"></div>
@@ -349,7 +356,7 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
 
 <div style="background:#13233f;padding:16px;border-radius:16px">
 <h3 style="color:#f5c86b">✅ My Work / To-Do</h3>
-<input id="wTitle2" placeholder="Kaam likho - e.g. Past Paper" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
+<input id="wTitle2" placeholder="Kaam likho - e.g. Past Paper Solve" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
 <button onclick="addWork2()" style="width:100%;padding:12px;background:transparent;color:#f5c86b;border:1.5px solid #f5c86b;border-radius:12px;font-weight:800">+ Work Add Karo</button>
 <div id="workList2" style="margin-top:12px"></div>
 </div>
@@ -367,12 +374,27 @@ let wl=document.getElementById('workList2');wl.innerHTML='';
 sW.forEach((w,i)=>{wl.innerHTML+=`<div style="background:#0a1526;padding:12px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;color:#fff"><b>${w.t}</b><button onclick="sW[${i}].done=!sW[${i}].done;localStorage.setItem('earn_sW',JSON.stringify(sW));renderStudy()" style="width:auto;padding:6px 12px;background:#f5c86b;border:none;border-radius:8px;font-weight:700">${w.done?'Undo':'Tick'}</button></div>`});
 let total=sA.length+sW.length,done=sA.filter(x=>x.done).length+sW.filter(x=>x.done).length,p=total?Math.round(done/total*100):0;document.getElementById('studyBar').style.width=p+'%';document.getElementById('studyPct').innerText=p+'% Complete - '+done+' kaam done';
 }
-renderStudy();
-// Account button ko Study System se joro
+function doLogout(){
+if(confirm('Logout karna hai?')){
+try{if(typeof firebase!=='undefined' && firebase.auth) firebase.auth().signOut();}catch(e){}
+localStorage.removeItem('earn_user');
+document.getElementById('studySystem').style.display='none';
+alert('Logout ho gaya!'); location.reload();
+}
+}
+function loadAccount(){
+let user = localStorage.getItem('earn_user') || localStorage.getItem('earn_email') || 'Student';
+let email = localStorage.getItem('earn_email') || 'student@earnovalaw.com';
+let name = user.includes('@') ? user.split('@')[0] : user;
+document.getElementById('accName').innerText = name.charAt(0).toUpperCase()+name.slice(1);
+document.getElementById('accEmail').innerText = email;
+document.getElementById('accAvatar').innerText = name.charAt(0).toUpperCase();
+}
+renderStudy(); loadAccount();
 setTimeout(()=>{
 let btns=[...document.querySelectorAll('a,button')];
 let acc=btns.find(b=>b.textContent.trim().toLowerCase().includes('account'));
-if(acc){acc.onclick=(e)=>{e.preventDefault();document.getElementById('studySystem').style.display='block';renderStudy();}}
+if(acc){acc.onclick=(e)=>{e.preventDefault();loadAccount();document.getElementById('studySystem').style.display='block';renderStudy();}}
 },1000);
-   </script>
+</script>
 </body></html>
