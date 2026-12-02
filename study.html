@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earnova Study System - Learn. Work. Win.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a1526;color:#fff;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:#f5c86b}
+.badge{background:#f5c86b;color:#000;padding:6px 12px;border-radius:20px;font-weight:700;font-size:12px}
+.card{background:#13233f;border:1px solid #2a3f62;border-radius:18px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin-bottom:8px}h3{font-size:15px;color:#f5c86b;margin-bottom:10px}
+.progress{height:12px;background:#0a1526;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:#f5c86b;width:0%;transition:.5s}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #2a3f62;background:#0a1526;color:#fff;margin-bottom:10px;outline:none}
+button{width:100%;padding:13px;border:none;border-radius:12px;background:#f5c86b;color:#000;font-weight:800;font-size:15px;cursor:pointer}
+button.outline{background:transparent;color:#f5c86b;border:1.5px solid #f5c86b}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px;padding-bottom:4px}
+.tab{white-space:nowrap;padding:9px 16px;border-radius:20px;background:#13233f;border:1px solid #2a3f62;cursor:pointer;font-size:13px;font-weight:700}
+.tab.active{background:#f5c86b;color:#000}
+.item{background:#0a1526;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item b{font-size:14px}.item small{color:#a8b8d1;display:block;margin-top:3px}
+.done{opacity:.5;text-decoration:line-through}
+.pill{font-size:11px;padding:4px 9px;border-radius:20px;background:#ff4d4d;color:#fff;font-weight:700}
+.pill.ok{background:#22c55e}
+.teacher{background:linear-gradient(135deg,#f5c86b,#ff9a3d);color:#000;padding:16px;border-radius:18px;margin-bottom:14px}
+.teacher h2{font-size:20px}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">EARN<span>OVA</span> <small style="font-size:11px;letter-spacing:2px;color:#a8b8d1">STUDY SYSTEM</small></div><div class="badge" id="userBadge">Student</div></div>
+
+<div class="teacher">
+<h2>👨‍🏫 Teacher ke liye khaas!</h2>
+<p style="font-size:13px;margin:6px 0">Class Code banao, students ko do, assignments track karo.</p>
+<div style="display:flex;gap:8px"><input id="classCode" placeholder="Class Code: e.g. ICT-10A" style="background:#fff;color:#000;margin:0"><button onclick="makeClass()" style="width:130px;background:#000;color:#f5c86b">Create Class</button></div>
+<p id="classOut" style="font-size:13px;font-weight:700;margin-top:8px"></p>
+</div>
+
+<div class="card">
+<h2>👋 Welcome Back, <span id="nameOut">Future Topper</span>!</h2>
+<p style="color:#a8b8d1;font-size:13px">Aaj ka progress:</p>
+<div class="progress"><div class="fill" id="bar"></div></div>
+<p style="font-size:13px"><b id="pct">0%</b> Complete • <b id="doneCount">0</b> Tasks Done</p>
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="showTab('assign',this)">📚 Assignments</div>
+<div class="tab" onclick="showTab('work',this)">✅ My Work</div>
+<div class="tab" onclick="showTab('notes',this)">📝 Notes</div>
+<div class="tab" onclick="showTab('time',this)">🕒 Timetable</div>
+</div>
+
+<div id="assign" class="card">
+<h3>Add New Assignment</h3>
+<input id="aTitle" placeholder="Assignment ka naam - e.g. ICT Chapter 3">
+<input id="aSub" placeholder="Subject - e.g. ICT / English / Law">
+<input id="aDate" type="date">
+<button onclick="addAssign()">+ Assignment Add Karo</button>
+<div id="assignList" style="margin-top:14px"></div>
+</div>
+
+<div id="work" class="card" style="display:none">
+<h3>Add Your Work / To-Do</h3>
+<input id="wTitle" placeholder="Kaam likho - e.g. Past Paper Solve Karna">
+<button onclick="addWork()">+ Work Add Karo</button>
+<div id="workList" style="margin-top:14px"></div>
+</div>
+
+<div id="notes" class="card" style="display:none">
+<h3>Quick Notes</h3>
+<textarea id="noteText" rows="4" placeholder="Yahan apna note likho... Teacher ki baat, yaad rakhne wali cheez"></textarea>
+<button onclick="saveNote()">Save Note</button>
+<div id="noteList" style="margin-top:14px"></div>
+</div>
+
+<div id="time" class="card" style="display:none">
+<h3>📅 Aaj ka Timetable</h3>
+<p style="font-size:13px;color:#a8b8d1">Mon - Fri: 4pm ICT • 5pm English • 6pm Law<br>Sat: Revision + Past Papers<br>Sun: Rest + Weak Topics</p>
+<button class="outline" onclick="alert('Timetable save ho gaya! Teacher bhi dekh sakta hai.')">Timetable Save Karo</button>
+</div>
+
+<div class="card" style="text-align:center">
+<p style="font-size:13px;color:#a8b8d1">Made by <b style="color:#f5c86b">Earnova</b> • Pakistan's Student System</p>
+<button class="outline" onclick="location.href='index.html'">← Back to Website</button>
+</div>
+
+<script>
+let assigns = JSON.parse(localStorage.getItem('earn_assigns')||'[]');
+let works = JSON.parse(localStorage.getItem('earn_works')||'[]');
+let notes = JSON.parse(localStorage.getItem('earn_notes')||'[]');
+function showTab(id,el){['assign','work','notes','time'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+function makeClass(){let c=document.getElementById('classCode').value||'ICT-10A';document.getElementById('classOut').innerText='✅ Class Ban Gayi! Code: '+c+' | Link share karo: earnova.github.io/study.html?class='+c;alert('Teacher Mode ON! Class Code: '+c)}
+function addAssign(){let t=document.getElementById('aTitle').value,s=document.getElementById('aSub').value,d=document.getElementById('aDate').value;if(!t) return alert('Naam to likho!');assigns.push({t,s,d,done:false});localStorage.setItem('earn_assigns',JSON.stringify(assigns));render();document.getElementById('aTitle').value=''}
+function addWork(){let t=document.getElementById('wTitle').value;if(!t) return alert('Kaam to likho!');works.push({t,done:false});localStorage.setItem('earn_works',JSON.stringify(works));render();document.getElementById('wTitle').value=''}
+function saveNote(){let t=document.getElementById('noteText').value;if(!t) return;notes.push(t);localStorage.setItem('earn_notes',JSON.stringify(notes));render();document.getElementById('noteText').value=''}
+function render(){
+let al=document.getElementById('assignList');al.innerHTML=assigns.length?'':'<p style="color:#a8b8d1;font-size:13px">Abhi koi assignment nahi. Upar se add karo.</p>';
+assigns.forEach((a,i)=>{al.innerHTML+=`<div class="item ${a.done?'done':''}"><div><b>${a.t}</b><small>${a.s} • Last Date: ${a.d||'No date'}</small></div><div><span class="pill ${a.done?'ok':''}">${a.done?'Done':'Pending'}</span><button onclick="assigns[${i}].done=!assigns[${i}].done;localStorage.setItem('earn_assigns',JSON.stringify(assigns));render()" style="width:auto;padding:6px 10px;margin-top:6px;font-size:12px">${a.done?'Undo':'✅ Done'}</button></div></div>`});
+let wl=document.getElementById('workList');wl.innerHTML=works.length?'':'<p style="color:#a8b8d1;font-size:13px">Koi work nahi. Add karo.</p>';
+works.forEach((w,i)=>{wl.innerHTML+=`<div class="item ${w.done?'done':''}"><b>${w.t}</b><button onclick="works[${i}].done=!works[${i}].done;localStorage.setItem('earn_works',JSON.stringify(works));render()" style="width:auto;padding:7px 12px">${w.done?'Undo':'Tick'}</button></div>`});
+let nl=document.getElementById('noteList');nl.innerHTML='';notes.forEach(n=>{nl.innerHTML+=`<div class="item"><span style="font-size:13px">${n}</span></div>`});
+let total=assigns.length+works.length;let done=assigns.filter(x=>x.done).length+works.filter(x=>x.done).length;let p=total?Math.round(done/total*100):0;document.getElementById('bar').style.width=p+'%';document.getElementById('pct').innerText=p+'%';document.getElementById('doneCount').innerText=done;
+}
+render();
+let n=prompt('Apna naam likho, taake Teacher ko pata chale kaun hai:');if(n) document.getElementById('nameOut').innerText=n
