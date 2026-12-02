@@ -320,5 +320,59 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
   });
 })();
 </script>
+<!-- EARNOVA STUDY SYSTEM - DIRECT IN ACCOUNT -->
+<div id="studySystem" style="display:none;position:fixed;inset:0;background:#0a1526;z-index:99999;overflow:auto;padding:16px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h2 style="color:#fff">EARN<span style="color:#f5c86b">OVA</span> STUDY SYSTEM</h2>
+<button onclick="document.getElementById('studySystem').style.display='none'" style="width:40px;background:#f5c86b;color:#000;font-weight:900;border:none;border-radius:10px;padding:10px">X</button>
+</div>
 
+<div style="background:linear-gradient(135deg,#f5c86b,#ff9a3d);color:#000;padding:16px;border-radius:16px;margin:14px 0">
+<h3>👨‍🏫 Teacher Mode</h3>
+<p style="font-size:13px">Class Code: <b id="myClassCode">ICT-10A</b></p>
+<button onclick="let c=prompt('Class Code likho:');if(c){document.getElementById('myClassCode').innerText=c;alert('Class Ban Gayi: '+c)}" style="background:#000;color:#f5c86b;border:none;padding:10px;border-radius:10px;font-weight:800;width:100%;margin-top:8px">Create Class</button>
+</div>
+
+<div style="background:#13233f;padding:16px;border-radius:16px;margin-bottom:12px">
+<h3 style="color:#fff">Aaj ka Progress</h3>
+<div style="height:12px;background:#0a1526;border-radius:20px;overflow:hidden;margin:10px 0"><div id="studyBar" style="height:100%;background:#f5c86b;width:0%"></div></div>
+<p id="studyPct" style="color:#fff;font-size:13px">0% Complete</p>
+</div>
+
+<div style="background:#13233f;padding:16px;border-radius:16px;margin-bottom:12px">
+<h3 style="color:#f5c86b">📚 Assignment Add Karo</h3>
+<input id="sTitle" placeholder="Assignment ka naam" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
+<input id="sDate" type="date" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
+<button onclick="addStudy()" style="width:100%;padding:12px;background:#f5c86b;border:none;border-radius:12px;font-weight:800">+ Assignment Add Karo</button>
+<div id="studyList" style="margin-top:12px"></div>
+</div>
+
+<div style="background:#13233f;padding:16px;border-radius:16px">
+<h3 style="color:#f5c86b">✅ My Work / To-Do</h3>
+<input id="wTitle2" placeholder="Kaam likho - e.g. Past Paper" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
+<button onclick="addWork2()" style="width:100%;padding:12px;background:transparent;color:#f5c86b;border:1.5px solid #f5c86b;border-radius:12px;font-weight:800">+ Work Add Karo</button>
+<div id="workList2" style="margin-top:12px"></div>
+</div>
+</div>
+
+<script>
+let sA = JSON.parse(localStorage.getItem('earn_sA')||'[]');
+let sW = JSON.parse(localStorage.getItem('earn_sW')||'[]');
+function addStudy(){let t=document.getElementById('sTitle').value,d=document.getElementById('sDate').value;if(!t) return alert('Naam likho!');sA.push({t,d,done:false});localStorage.setItem('earn_sA',JSON.stringify(sA));renderStudy();}
+function addWork2(){let t=document.getElementById('wTitle2').value;if(!t) return alert('Kaam likho!');sW.push({t,done:false});localStorage.setItem('earn_sW',JSON.stringify(sW));renderStudy();}
+function renderStudy(){
+let el=document.getElementById('studyList');el.innerHTML='';
+sA.forEach((a,i)=>{el.innerHTML+=`<div style="background:#0a1526;padding:12px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;color:#fff"><div><b>${a.t}</b><br><small style="color:#a8b8d1">${a.d||'No date'} - ${a.done?'Done':'Pending'}</small></div><button onclick="sA[${i}].done=!sA[${i}].done;localStorage.setItem('earn_sA',JSON.stringify(sA));renderStudy()" style="width:auto;padding:6px 12px;background:#f5c86b;border:none;border-radius:8px;font-weight:700">${a.done?'Undo':'Done'}</button></div>`});
+let wl=document.getElementById('workList2');wl.innerHTML='';
+sW.forEach((w,i)=>{wl.innerHTML+=`<div style="background:#0a1526;padding:12px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;color:#fff"><b>${w.t}</b><button onclick="sW[${i}].done=!sW[${i}].done;localStorage.setItem('earn_sW',JSON.stringify(sW));renderStudy()" style="width:auto;padding:6px 12px;background:#f5c86b;border:none;border-radius:8px;font-weight:700">${w.done?'Undo':'Tick'}</button></div>`});
+let total=sA.length+sW.length,done=sA.filter(x=>x.done).length+sW.filter(x=>x.done).length,p=total?Math.round(done/total*100):0;document.getElementById('studyBar').style.width=p+'%';document.getElementById('studyPct').innerText=p+'% Complete - '+done+' kaam done';
+}
+renderStudy();
+// Account button ko Study System se joro
+setTimeout(()=>{
+let btns=[...document.querySelectorAll('a,button')];
+let acc=btns.find(b=>b.textContent.trim().toLowerCase().includes('account'));
+if(acc){acc.onclick=(e)=>{e.preventDefault();document.getElementById('studySystem').style.display='block';renderStudy();}}
+},1000);
+   </script>
 </body></html>
