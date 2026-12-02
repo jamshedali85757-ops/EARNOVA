@@ -50,20 +50,26 @@ footer{background:#0b1422;color:#c6cfda;padding:34px 0 18px}.footerGrid{display:
 @media(max-width:850px){.navlinks{display:none;position:absolute;left:0;right:0;top:70px;background:var(--navy);padding:14px 4%;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menuBtn{display:block}.heroGrid{grid-template-columns:1fr}.heroCard{justify-self:start}.subjectGrid{grid-template-columns:repeat(3,1fr)}.toolsGrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.hero{padding:52px 0}.section{padding:42px 0}.sectionHead{align-items:start;flex-direction:column}.cards,.materialGrid{grid-template-columns:1fr}.subjectGrid{grid-template-columns:repeat(2,1fr)}.caseGrid,.split,.contactGrid,.dictionary,.quizLayout,.footerGrid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.dashboardGrid{grid-template-columns:repeat(2,1fr)}.navactions .loginText{display:none}.heroCard{max-width:none;width:100%}.toolsGrid{grid-template-columns:repeat(2,1fr)}}
 
-/* EARNOVA Palestine-inspired 5-second action loader */
+/* EARNOVA Palestine-inspired 2-second loader for main actions only */
 #earnovaActionLoader{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:24px;background:rgba(8,18,31,.97);color:#fff;text-align:center}
 #earnovaActionLoader.is-active{display:flex}
-.ea-orbit{width:184px;height:184px;border-radius:50%;border:2px solid #16864e;border-top-color:#fff;border-bottom-color:#df3345;display:grid;place-items:center;position:relative;animation:ea-spin 5s linear infinite;box-shadow:0 0 0 9px rgba(255,255,255,.035),0 0 35px rgba(22,134,78,.22)}
-.ea-orbit:before{content:"FREE PALESTINE  •  فِلَسْطِين حُرَّة  •";position:absolute;inset:9px;border:1px dashed rgba(255,255,255,.38);border-radius:50%;display:grid;place-items:start center;padding-top:5px;font:700 9px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:1.3px;color:#fff;animation:ea-spin 12s linear infinite reverse}
-.ea-arabic{font:700 29px/1.8 'Times New Roman',serif;direction:rtl;color:#f1d69b;text-shadow:0 0 18px rgba(216,173,92,.35);animation:ea-pulse 1s ease-in-out infinite alternate}
+.ea-orbit{width:184px;height:184px;border-radius:50%;border:2px solid #16864e;border-top-color:#fff;border-bottom-color:#df3345;display:grid;place-items:center;position:relative;animation:ea-spin 12s linear infinite;box-shadow:0 0 0 9px rgba(255,255,255,.035),0 0 35px rgba(22,134,78,.22)}
+.ea-orbit:before{content:"FREE PALESTINE  •  فِلَسْطِين حُرَّة  •";position:absolute;inset:9px;border:1px dashed rgba(255,255,255,.38);border-radius:50%;display:grid;place-items:start center;padding-top:5px;font:700 9px/1.2 'DM Sans',Arial,sans-serif;letter-spacing:1.3px;color:#fff;animation:ea-spin 20s linear infinite reverse}
+.ea-arabic{font:700 29px/1.8 'Times New Roman',serif;direction:rtl;color:#f1d69b;text-shadow:0 0 18px rgba(216,173,92,.35);animation:ea-pulse 2.4s ease-in-out infinite alternate}
 .ea-loader-title{font-weight:800;letter-spacing:2.4px;font-size:12px;color:#fff}
 .ea-loader-sub{font-size:12px;color:#c5d2df}
 .ea-track{width:min(220px,70vw);height:4px;border-radius:99px;background:#344458;overflow:hidden}
-.ea-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#16864e,#fff,#df3345);animation:ea-progress 5s linear forwards}
+.ea-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#16864e,#fff,#df3345);animation:ea-progress 2s linear forwards}
 @keyframes ea-spin{to{transform:rotate(360deg)}}
 @keyframes ea-pulse{to{opacity:.55;transform:scale(.96)}}
 @keyframes ea-progress{to{width:100%}}
 @media(prefers-reduced-motion:reduce){.ea-orbit,.ea-orbit:before,.ea-arabic{animation:none} .ea-track span{animation:none;width:100%}}
+
+
+/* Daily legal challenge: a compact interactive learning feature */
+.dailyChallenge{background:linear-gradient(120deg,#101b2d,#203957);color:#fff;border:1px solid #d8ad5c55;border-radius:16px;padding:19px 21px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;box-shadow:0 10px 28px rgba(16,27,45,.12)}
+.dailyChallenge .eyebrow{color:#f1d69b}.dailyChallenge h3{font-size:19px;margin:3px 0 7px;color:#fff}.dailyChallenge p{font-size:13px;color:#d0d8e4;margin:0}.dailyAnswer{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid #d8ad5c;background:#ffffff12;border-radius:7px;font-size:12px;color:#fff}.dailyAnswer.show{display:block}.dailyChallenge .btn{white-space:nowrap}
+@media(max-width:600px){.dailyChallenge{grid-template-columns:1fr}.dailyChallenge .btn{justify-self:start}}
 
 </style>
 </head>
@@ -81,6 +87,8 @@ footer{background:#0b1422;color:#c6cfda;padding:34px 0 18px}.footerGrid{display:
 </div>
 <div class="heroCard"><div class="arabic">رَّبِّ زِدْنِي عِلْمًا</div><p>“My Lord, increase me in knowledge.”</p><small>Qur’an · Surah Taha 20:114</small></div>
 </div></section>
+
+<section class="section" style="padding-top:22px;padding-bottom:12px" aria-label="Daily legal challenge"><div class="container"><div class="dailyChallenge" id="dailyChallenge"><div><div class="eyebrow">Daily law challenge · 1 minute</div><h3>Test your legal understanding</h3><p>Which Article of Pakistan’s Constitution protects the security of person?</p><div class="dailyAnswer" id="dailyAnswer"><b>Correct answer: Article 9.</b> It protects life and liberty, subject to deprivation in accordance with law. Read the constitutional text and relevant case law for full context.</div></div><button class="btn gold" id="dailyReveal" type="button" aria-expanded="false">Reveal answer</button></div></div></section>
 
 <section class="section" id="subjects"><div class="container"><div class="sectionHead"><div><div class="eyebrow">Build your foundation</div><h2>Explore Law Subjects</h2><p class="sub">Pakistan-focused core LLB subjects. Select a subject to filter notes and practice material.</p></div><span class="tag">LLB Part 1–4 · CSS · Judiciary</span></div><div class="subjectGrid" id="subjectGrid"></div></div></section>
 
@@ -256,19 +264,19 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
 <div id="earnovaActionLoader" role="status" aria-live="polite" aria-label="Loading EARNOVA action">
   <div class="ea-orbit"><div class="ea-arabic">اللّٰهُ أَكْبَر</div></div>
   <div class="ea-loader-title">FREE PALESTINE 🇵🇸</div>
-  <div class="ea-loader-sub">Preparing your EARNOVA experience…</div>
+  <div class="ea-loader-sub">Opening your EARNOVA section…</div>
   <div class="ea-track"><span></span></div>
 </div>
 <script>
-/* Every enabled button/link shows the 5-second circular loader, then runs its original action. */
+/* Show a calm 2-second loader only for primary navigation and important actions. */
 (function(){
   const overlay=document.getElementById('earnovaActionLoader');
   if(!overlay) return;
   let replaying=false, locked=false;
-  const delay=5000;
+  const delay=2000;
   document.addEventListener('click',function(event){
     if(replaying || locked) return;
-    const control=event.target.closest('button, a[href], [role="button"]');
+    const control=event.target.closest('.navlinks a, .hero .btn, #authOpen, #startQuiz, #dashAuth, #proNotify, .subject');
     if(!control || control.disabled || control.getAttribute('aria-disabled')==='true') return;
     if(control.closest('#earnovaActionLoader')) return;
     if(control.tagName==='A' && (!control.getAttribute('href') || control.getAttribute('href').startsWith('javascript:'))) return;
@@ -296,6 +304,20 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
       }
     },delay);
   },true);
+})();
+</script>
+
+
+<script>
+(function(){
+  const button=document.getElementById('dailyReveal');
+  const answer=document.getElementById('dailyAnswer');
+  if(!button||!answer)return;
+  button.addEventListener('click',function(){
+    const open=answer.classList.toggle('show');
+    button.textContent=open?'Hide answer':'Reveal answer';
+    button.setAttribute('aria-expanded',String(open));
+  });
 })();
 </script>
 
