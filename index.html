@@ -259,6 +259,18 @@ async function syncCloud(){if(!fb||!currentUser||!dbApi)return;try{const ref=dbA
 async function saveCloud(){if(!fb||!currentUser||!dbApi)return;try{const d=store.get();await dbApi.setDoc(dbApi.doc(fb.db,"users",currentUser.uid),{bookmarks:d.bookmarks,history:d.history.slice(-30),best:d.best,updatedAt:dbApi.serverTimestamp()},{merge:true});}catch(e){console.warn("Cloud save:",e);}}
 const oldSave=store.save.bind(store);store.save=(d)=>{oldSave(d);if(currentUser)saveCloud();};
 renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDictionary();renderDashboard();initFirebase();
+   /* EARNOVA bridge: login state study room ko batata hai */
+window.earnovaLogout=logout;
+   window.toast=toast;
+let _lastUid;
+setInterval(function(){
+  const u=currentUser||null;
+  const id=u?(u.uid||u.email):null;
+  if(id!==_lastUid){
+    _lastUid=id;
+    window.dispatchEvent(new CustomEvent("earnova-auth",{detail:u}));
+  }
+},500);
 </script>
 
 <div id="earnovaActionLoader" role="status" aria-live="polite" aria-label="Loading EARNOVA action">
@@ -273,7 +285,7 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
   const overlay=document.getElementById('earnovaActionLoader');
   if(!overlay) return;
   let replaying=false, locked=false;
-  const delay=2000;
+  const delay=700;
   document.addEventListener('click',function(event){
     if(replaying || locked) return;
     const control=event.target.closest('.navlinks a, .hero .btn, #authOpen, #startQuiz, #dashAuth, #proNotify, .subject');
@@ -306,86 +318,226 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
   },true);
 })();
 </script>
+   
+<style>
+#studySystem{display:none;position:fixed;inset:0;z-index:99999;overflow:auto;background:#0a1526;color:#fff;font-family:'DM Sans',Arial,sans-serif;padding:16px}
+#studySystem .sr-wrap{max-width:560px;margin:auto;padding-bottom:80px}
+#studySystem .sr-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#studySystem .sr-av{width:46px;height:46px;border-radius:50%;background:#f5c86b;color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+#studySystem .sr-hi{flex:1;min-width:0}
+#studySystem .sr-hi b{display:block;font-size:17px}
+#studySystem .sr-hi small{color:#a8b8d1;font-size:12px;word-break:break-all}
+#studySystem .sr-x{width:40px;height:40px;border-radius:12px;border:0;background:#f5c86b;font-weight:900;font-size:16px}
+#studySystem .sr-card{background:#13233f;border:1px solid #22385f;border-radius:16px;padding:14px;margin-bottom:12px}
+#studySystem h3{font-size:15px;margin-bottom:10px;color:#f5c86b}
+#studySystem input,#studySystem select,#studySystem textarea{width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #2a4570;background:#0a1526;color:#fff;font-size:14px}
+#studySystem textarea{min-height:90px;resize:vertical}
+#studySystem .sr-btn{width:100%;padding:12px;border:0;border-radius:12px;background:#f5c86b;color:#000;font-weight:800;font-size:14px;margin-top:6px}
+#studySystem .sr-btn.alt{background:transparent;color:#f5c86b;border:1.5px solid #f5c86b}
+#studySystem .sr-row{display:flex;gap:8px}
+#studySystem .sr-bar{height:10px;border-radius:99px;background:#0a1526;overflow:hidden;margin:8px 0}
+#studySystem .sr-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16864e,#f5c86b);transition:width .4s}
+#studySystem .sr-msg{font-size:13px;color:#cfe0ff}
+#studySystem .sr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
+#studySystem .sr-stats div{background:#0a1526;border-radius:12px;padding:10px 4px}
+#studySystem .sr-stats b{display:block;font-size:20px;color:#f5c86b}
+#studySystem .sr-stats span{font-size:11px;color:#a8b8d1}
+#studySystem .sr-item{display:flex;align-items:center;gap:10px;background:#0a1526;border-radius:12px;padding:10px;margin-top:8px}
+#studySystem .sr-item input{width:22px;height:22px;margin:0;flex:none}
+#studySystem .sr-item div{flex:1;min-width:0;font-size:14px}
+#studySystem .sr-item small{display:block;color:#a8b8d1;font-size:11px}
+#studySystem .sr-item.done div{text-decoration:line-through;opacity:.5}
+#studySystem .sr-item.late small{color:#ff8c8c}
+#studySystem .sr-del{background:none;border:0;color:#ff8c8c;font-size:18px}
+#studySystem .sr-time{font-size:44px;font-weight:800;text-align:center;letter-spacing:2px}
+#srOpenBtn{position:fixed;left:14px;bottom:14px;z-index:9999;border:0;border-radius:99px;padding:12px 16px;background:#f5c86b;color:#000;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+</style>
 
+<button id="srOpenBtn" type="button">📚 My Room</button>
 
+<div id="studySystem" role="dialog" aria-label="My Study Room">
+  <div class="sr-wrap">
+    <div class="sr-top">
+      <div class="sr-av" id="srAv">S</div>
+      <div class="sr-hi"><b id="srName">Welcome</b><small id="srMail"></small></div>
+      <button class="sr-x" id="srClose" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="sr-card" id="srGuest" style="display:none">
+      <h3>Login karo, progress save hoga</h3>
+      <p class="sr-msg">Bina login bhi use kar sakte ho, par login se data tumhare account se jura rahega.</p>
+      <button class="sr-btn" id="srLogin" type="button">Login / Sign up</button>
+    </div>
+
+    <div class="sr-card">
+      <h3 id="srGreet">Aaj ka goal</h3>
+      <div class="sr-bar"><i id="srFill"></i></div>
+      <p class="sr-msg" id="srTxt">Chhota sa kaam shuru karo, baqi khud ho jayega.</p>
+      <div class="sr-stats">
+        <div><b id="srDone">0</b><span>Done</span></div>
+        <div><b id="srLeft">0</b><span>Baqi</span></div>
+        <div><b id="srStreak">0</b><span>🔥 Streak</span></div>
+      </div>
+    </div>
+
+    <div class="sr-card">
+      <h3>⏱ Focus Timer (25 min)</h3>
+      <div class="sr-time" id="srClock">25:00</div>
+      <div class="sr-row">
+        <button class="sr-btn" id="srStart" type="button">Start</button>
+        <button class="sr-btn alt" id="srReset" type="button">Reset</button>
+      </div>
+    </div>
 <script>
-(function(){
-  const button=document.getElementById('dailyReveal');
-  const answer=document.getElementById('dailyAnswer');
-  if(!button||!answer)return;
-  button.addEventListener('click',function(){
-    const open=answer.classList.toggle('show');
-    button.textContent=open?'Hide answer':'Reveal answer';
-    button.setAttribute('aria-expanded',String(open));
+document.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today=()=>new Date().toISOString().slice(0,10);
+  const yest=()=>new Date(Date.now()-864e5).toISOString().slice(0,10);
+  let user=null, D={tasks:[],notes:'',streak:0,last:''};
+  const key=()=>'earnova_room_'+(user?(user.uid||user.email):'guest');
+
+  function load(){
+    let o={};
+    try{o=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){}
+    D=Object.assign({tasks:[],notes:'',streak:0,last:''},o);
+  }
+  function save(){try{localStorage.setItem(key(),JSON.stringify(D))}catch(e){}}
+  function touch(){
+    const t=today();
+    if(D.last===t)return;
+    D.streak=(D.last===yest())?D.streak+1:1;
+    D.last=t; save();
+  }
+  function say(m){
+    if(typeof window.toast==='function'){try{window.toast(m);return}catch(e){}}
+  }
+
+  function head(){
+    const email=user&&user.email||'';
+    const name=(user&&user.displayName)||(email?email.split('@')[0]:'Student');
+    const nice=name.charAt(0).toUpperCase()+name.slice(1);
+    $('srName').textContent='Assalam o Alaikum, '+nice;
+    $('srMail').textContent=email||'Guest mode';
+    $('srAv').textContent=nice.charAt(0).toUpperCase();
+    $('srGuest').style.display=user?'none':'block';
+    $('srLogout').style.display=user?'block':'none';
+    const h=new Date().getHours();
+    $('srGreet').textContent=h<12?'Subah ka goal ☀️':h<18?'Aaj ka goal 📚':'Raat ka revision 🌙';
+  }
+
+  function render(){
+    const tasks=D.tasks.slice().sort((a,b)=>(a.done-b.done)||String(a.d||'9').localeCompare(String(b.d||'9')));
+    $('srList').innerHTML=tasks.length?tasks.map(t=>{
+      const late=!t.done&&t.d&&t.d<today();
+      return '<div class="sr-item '+(t.done?'done ':'')+(late?'late':'')+'">'+
+        '<input type="checkbox" data-id="'+t.id+'" '+(t.done?'checked':'')+'>'+
+        '<div>'+esc(t.t)+'<small>'+esc(t.k)+(t.d?' • '+esc(t.d):'')+(late?' • late':'')+'</small></div>'+
+        '<button class="sr-del" data-del="'+t.id+'" aria-label="Delete">🗑</button></div>';
+    }).join(''):'<p class="sr-msg">Abhi koi kaam nahi. Ek chhota sa add karo 🙂</p>';
+
+    const total=D.tasks.length, done=D.tasks.filter(x=>x.done).length;
+    const p=total?Math.round(done/total*100):0;
+    $('srFill').style.width=p+'%';
+    $('srDone').textContent=done; $('srLeft').textContent=total-done; $('srStreak').textContent=D.streak;
+    $('srTxt').textContent=!total?'Chhota sa kaam shuru karo, baqi khud ho jayega.'
+      :p===100?'Mashallah! Sab complete. Ab araam karo 🎉'
+      :p>=50?'Aadha ho gaya, bohat acha chal rahe ho 💪'
+      :'Koi pressure nahi, ek ek kaam karte jao.';
+  }
+
+  /* open / close */
+  function openRoom(){
+    load(); head(); render();
+    $('srNotes').value=D.notes||'';
+    $('studySystem').style.display='block';
+    document.documentElement.style.overflow='hidden';
+  }
+  function closeRoom(){
+    $('studySystem').style.display='none';
+    document.documentElement.style.overflow='';
+  }
+  window.openStudyRoom=openRoom;
+  $('srOpenBtn').onclick=openRoom;
+  $('srClose').onclick=closeRoom;
+
+  /* tasks */
+  $('srAdd').onclick=function(){
+    const t=$('srTitle').value.trim();
+    if(!t){say('Kaam ka naam likho');return}
+    D.tasks.push({id:Date.now().toString(36),t:t,d:$('srDate').value,k:$('srKind').value,done:false});
+    $('srTitle').value='';$('srDate').value='';
+    save();render();
+  };
+  $('srList').addEventListener('click',function(e){
+    const del=e.target.getAttribute('data-del');
+    if(del){D.tasks=D.tasks.filter(x=>x.id!==del);save();render();}
   });
-})();
+  $('srList').addEventListener('change',function(e){
+    const id=e.target.getAttribute('data-id');
+    const t=D.tasks.find(x=>x.id===id);
+    if(t){t.done=e.target.checked;if(t.done)touch();save();render();}
+  });
+
+  /* notes */
+  let nt;
+  $('srNotes').addEventListener('input',function(){
+    clearTimeout(nt);nt=setTimeout(function(){D.notes=$('srNotes').value;save();},500);
+  });
+
+  /* timer */
+  let left=1500,iv=null;
+  const paint=()=>{$('srClock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
+  $('srStart').onclick=function(){
+    if(iv){clearInterval(iv);iv=null;this.textContent='Start';return}
+    this.textContent='Pause';
+    iv=setInterval(function(){
+      left--;paint();
+      if(left<=0){clearInterval(iv);iv=null;left=1500;paint();$('srStart').textContent='Start';touch();render();say('Session complete! Thora break lo ☕');}
+    },1000);
+  };
+  $('srReset').onclick=function(){clearInterval(iv);iv=null;left=1500;paint();$('srStart').textContent='Start'};
+
+  /* login / logout (existing Firebase system use hota hai) */
+  $('srLogin').onclick=function(){closeRoom();const b=$('authOpen');if(b)b.click();};
+  $('srLogout').onclick=async function(){
+    if(!confirm('Logout karna hai?'))return;
+    try{if(typeof window.earnovaLogout==='function')await window.earnovaLogout();}catch(e){}
+    user=null;closeRoom();
+  };
+
+  /* Firebase se user aata hai */
+  window.addEventListener('earnova-auth',function(e){
+    user=e.detail||null;
+    if($('studySystem').style.display==='block'){load();head();render();$('srNotes').value=D.notes||'';}
+  });
+
+  paint();
+});
 </script>
-<!-- EARNOVA STUDY SYSTEM - ONLY STUDENTS -->
-<div id="studySystem" style="display:none;position:fixed;inset:0;background:#0a1526;z-index:99999;overflow:auto;padding:16px">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h2 style="color:#fff">EARN<span style="color:#f5c86b">OVA</span> <small style="font-size:11px;color:#a8b8d1">STUDENT</small></h2>
-<button onclick="document.getElementById('studySystem').style.display='none'" style="width:40px;background:#f5c86b;color:#000;font-weight:900;border:none;border-radius:10px;padding:10px">X</button>
-</div>
+    <div class="sr-card">
+      <h3>📝 Naya kaam add karo</h3>
+      <input id="srTitle" placeholder="e.g. ICT Chapter 3 assignment" maxlength="120">
+      <div class="sr-row">
+        <input id="srDate" type="date">
+        <select id="srKind"><option>Assignment</option><option>Study</option><option>Past Paper</option></select>
+      </div>
+      <button class="sr-btn" id="srAdd" type="button">Add</button>
+    </div>
 
-<!-- ACCOUNT INFO + LOGOUT -->
-<div style="background:#13233f;padding:16px;border-radius:16px;margin:14px 0;border:1px solid #f5c86b">
-<div style="display:flex;align-items:center;gap:12px">
-<div style="width:50px;height:50px;background:#f5c86b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#000" id="accAvatar">S</div>
-<div style="flex:1">
-<b id="accName" style="color:#fff;font-size:16px">Student</b><br>
-<small id="accEmail" style="color:#a8b8d1">student@earnovalaw.com</small><br>
-<small style="color:#22c55e">● Online • Student Account</small>
-</div>
-</div>
-<button onclick="doLogout()" style="width:100%;padding:11px;background:#ff4d4d;color:#fff;border:none;border-radius:12px;font-weight:800;margin-top:12px">🚪 Logout</button>
-</div>
+    <div class="sr-card">
+      <h3>✅ Meri list</h3>
+      <div id="srList"></div>
+    </div>
 
-<div style="background:#13233f;padding:16px;border-radius:16px;margin-bottom:12px">
-<h3 style="color:#fff">Aaj ka Progress</h3>
-<div style="height:12px;background:#0a1526;border-radius:20px;overflow:hidden;margin:10px 0"><div id="studyBar" style="height:100%;background:#f5c86b;width:0%"></div></div>
-<p id="studyPct" style="color:#fff;font-size:13px">0% Complete</p>
-</div>
+    <div class="sr-card">
+      <h3>🗒 Quick Notes (auto-save)</h3>
+      <textarea id="srNotes" placeholder="Yahan kuch bhi likho..."></textarea>
+    </div>
 
-<div style="background:#13233f;padding:16px;border-radius:16px;margin-bottom:12px">
-<h3 style="color:#f5c86b">📚 Assignment Add Karo</h3>
-<input id="sTitle" placeholder="Assignment ka naam - e.g. ICT Chapter 3" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
-<input id="sDate" type="date" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
-<button onclick="addStudy()" style="width:100%;padding:12px;background:#f5c86b;border:none;border-radius:12px;font-weight:800">+ Assignment Add Karo</button>
-<div id="studyList" style="margin-top:12px"></div>
+    <button class="sr-btn alt" id="srLogout" type="button">Logout</button>
+  </div>
 </div>
-
-<div style="background:#13233f;padding:16px;border-radius:16px">
-<h3 style="color:#f5c86b">✅ My Work / To-Do</h3>
-<input id="wTitle2" placeholder="Kaam likho - e.g. Past Paper Solve" style="width:100%;padding:12px;border-radius:10px;background:#0a1526;color:#fff;border:1px solid #2a3f62;margin-bottom:8px">
-<button onclick="addWork2()" style="width:100%;padding:12px;background:transparent;color:#f5c86b;border:1.5px solid #f5c86b;border-radius:12px;font-weight:800">+ Work Add Karo</button>
-<div id="workList2" style="margin-top:12px"></div>
-</div>
-</div>
-
-<script>
-let sA = JSON.parse(localStorage.getItem('earn_sA')||'[]');
-let sW = JSON.parse(localStorage.getItem('earn_sW')||'[]');
-function addStudy(){let t=document.getElementById('sTitle').value,d=document.getElementById('sDate').value;if(!t) return alert('Naam likho!');sA.push({t,d,done:false});localStorage.setItem('earn_sA',JSON.stringify(sA));renderStudy();}
-function addWork2(){let t=document.getElementById('wTitle2').value;if(!t) return alert('Kaam likho!');sW.push({t,done:false});localStorage.setItem('earn_sW',JSON.stringify(sW));renderStudy();}
-function renderStudy(){
-let el=document.getElementById('studyList');el.innerHTML='';
-sA.forEach((a,i)=>{el.innerHTML+=`<div style="background:#0a1526;padding:12px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;color:#fff"><div><b>${a.t}</b><br><small style="color:#a8b8d1">${a.d||'No date'} - ${a.done?'Done':'Pending'}</small></div><button onclick="sA[${i}].done=!sA[${i}].done;localStorage.setItem('earn_sA',JSON.stringify(sA));renderStudy()" style="width:auto;padding:6px 12px;background:#f5c86b;border:none;border-radius:8px;font-weight:700">${a.done?'Undo':'Done'}</button></div>`});
-let wl=document.getElementById('workList2');wl.innerHTML='';
-sW.forEach((w,i)=>{wl.innerHTML+=`<div style="background:#0a1526;padding:12px;border-radius:12px;margin-bottom:8px;display:flex;justify-content:space-between;color:#fff"><b>${w.t}</b><button onclick="sW[${i}].done=!sW[${i}].done;localStorage.setItem('earn_sW',JSON.stringify(sW));renderStudy()" style="width:auto;padding:6px 12px;background:#f5c86b;border:none;border-radius:8px;font-weight:700">${w.done?'Undo':'Tick'}</button></div>`});
-let total=sA.length+sW.length,done=sA.filter(x=>x.done).length+sW.filter(x=>x.done).length,p=total?Math.round(done/total*100):0;document.getElementById('studyBar').style.width=p+'%';document.getElementById('studyPct').innerText=p+'% Complete - '+done+' kaam done';
-}
-function doLogout(){
-if(confirm('Logout karna hai?')){
-try{if(typeof firebase!=='undefined' && firebase.auth) firebase.auth().signOut();}catch(e){}
-localStorage.removeItem('earn_user');
-document.getElementById('studySystem').style.display='none';
-alert('Logout ho gaya!'); location.reload();
-}
-}
-function loadAccount(){
-let user = localStorage.getItem('earn_user') || localStorage.getItem('earn_email') || 'Student';
-let email = localStorage.getItem('earn_email') || 'student@earnovalaw.com';
-let name = user.includes('@') ? user.split('@')[0] : user;
 document.getElementById('accName').innerText = name.charAt(0).toUpperCase()+name.slice(1);
 document.getElementById('accEmail').innerText = email;
 document.getElementById('accAvatar').innerText = name.charAt(0).toUpperCase();
@@ -393,8 +545,5 @@ document.getElementById('accAvatar').innerText = name.charAt(0).toUpperCase();
 renderStudy(); loadAccount();
 setTimeout(()=>{
 let btns=[...document.querySelectorAll('a,button')];
-let acc=btns.find(b=>b.textContent.trim().toLowerCase().includes('account'));
-if(acc){acc.onclick=(e)=>{e.preventDefault();loadAccount();document.getElementById('studySystem').style.display='block';renderStudy();}}
-},1000);
-</script>
-</body></html>
+</body>
+</html>
