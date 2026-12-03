@@ -397,134 +397,7 @@ setInterval(function(){
         <button class="sr-btn" id="srStart" type="button">Start</button>
         <button class="sr-btn alt" id="srReset" type="button">Reset</button>
       </div>
-    </div>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  const $=id=>document.getElementById(id);
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const today=()=>new Date().toISOString().slice(0,10);
-  const yest=()=>new Date(Date.now()-864e5).toISOString().slice(0,10);
-  let user=null, D={tasks:[],notes:'',streak:0,last:''};
-  const key=()=>'earnova_room_'+(user?(user.uid||user.email):'guest');
-
-  function load(){
-    let o={};
-    try{o=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){}
-    D=Object.assign({tasks:[],notes:'',streak:0,last:''},o);
-  }
-  function save(){try{localStorage.setItem(key(),JSON.stringify(D))}catch(e){}}
-  function touch(){
-    const t=today();
-    if(D.last===t)return;
-    D.streak=(D.last===yest())?D.streak+1:1;
-    D.last=t; save();
-  }
-  function say(m){
-    if(typeof window.toast==='function'){try{window.toast(m);return}catch(e){}}
-  }
-
-  function head(){
-    const email=user&&user.email||'';
-    const name=(user&&user.displayName)||(email?email.split('@')[0]:'Student');
-    const nice=name.charAt(0).toUpperCase()+name.slice(1);
-    $('srName').textContent='Assalam o Alaikum, '+nice;
-    $('srMail').textContent=email||'Guest mode';
-    $('srAv').textContent=nice.charAt(0).toUpperCase();
-    $('srGuest').style.display=user?'none':'block';
-    $('srLogout').style.display=user?'block':'none';
-    const h=new Date().getHours();
-    $('srGreet').textContent=h<12?'Subah ka goal ☀️':h<18?'Aaj ka goal 📚':'Raat ka revision 🌙';
-  }
-
-  function render(){
-    const tasks=D.tasks.slice().sort((a,b)=>(a.done-b.done)||String(a.d||'9').localeCompare(String(b.d||'9')));
-    $('srList').innerHTML=tasks.length?tasks.map(t=>{
-      const late=!t.done&&t.d&&t.d<today();
-      return '<div class="sr-item '+(t.done?'done ':'')+(late?'late':'')+'">'+
-        '<input type="checkbox" data-id="'+t.id+'" '+(t.done?'checked':'')+'>'+
-        '<div>'+esc(t.t)+'<small>'+esc(t.k)+(t.d?' • '+esc(t.d):'')+(late?' • late':'')+'</small></div>'+
-        '<button class="sr-del" data-del="'+t.id+'" aria-label="Delete">🗑</button></div>';
-    }).join(''):'<p class="sr-msg">Abhi koi kaam nahi. Ek chhota sa add karo 🙂</p>';
-
-    const total=D.tasks.length, done=D.tasks.filter(x=>x.done).length;
-    const p=total?Math.round(done/total*100):0;
-    $('srFill').style.width=p+'%';
-    $('srDone').textContent=done; $('srLeft').textContent=total-done; $('srStreak').textContent=D.streak;
-    $('srTxt').textContent=!total?'Chhota sa kaam shuru karo, baqi khud ho jayega.'
-      :p===100?'Mashallah! Sab complete. Ab araam karo 🎉'
-      :p>=50?'Aadha ho gaya, bohat acha chal rahe ho 💪'
-      :'Koi pressure nahi, ek ek kaam karte jao.';
-  }
-
-  /* open / close */
-  function openRoom(){
-    load(); head(); render();
-    $('srNotes').value=D.notes||'';
-    $('studySystem').style.display='block';
-    document.documentElement.style.overflow='hidden';
-  }
-  function closeRoom(){
-    $('studySystem').style.display='none';
-    document.documentElement.style.overflow='';
-  }
-  window.openStudyRoom=openRoom;
-  $('srOpenBtn').onclick=openRoom;
-  $('srClose').onclick=closeRoom;
-
-  /* tasks */
-  $('srAdd').onclick=function(){
-    const t=$('srTitle').value.trim();
-    if(!t){say('Kaam ka naam likho');return}
-    D.tasks.push({id:Date.now().toString(36),t:t,d:$('srDate').value,k:$('srKind').value,done:false});
-    $('srTitle').value='';$('srDate').value='';
-    save();render();
-  };
-  $('srList').addEventListener('click',function(e){
-    const del=e.target.getAttribute('data-del');
-    if(del){D.tasks=D.tasks.filter(x=>x.id!==del);save();render();}
-  });
-  $('srList').addEventListener('change',function(e){
-    const id=e.target.getAttribute('data-id');
-    const t=D.tasks.find(x=>x.id===id);
-    if(t){t.done=e.target.checked;if(t.done)touch();save();render();}
-  });
-
-  /* notes */
-  let nt;
-  $('srNotes').addEventListener('input',function(){
-    clearTimeout(nt);nt=setTimeout(function(){D.notes=$('srNotes').value;save();},500);
-  });
-
-  /* timer */
-  let left=1500,iv=null;
-  const paint=()=>{$('srClock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
-  $('srStart').onclick=function(){
-    if(iv){clearInterval(iv);iv=null;this.textContent='Start';return}
-    this.textContent='Pause';
-    iv=setInterval(function(){
-      left--;paint();
-      if(left<=0){clearInterval(iv);iv=null;left=1500;paint();$('srStart').textContent='Start';touch();render();say('Session complete! Thora break lo ☕');}
-    },1000);
-  };
-  $('srReset').onclick=function(){clearInterval(iv);iv=null;left=1500;paint();$('srStart').textContent='Start'};
-
-  /* login / logout (existing Firebase system use hota hai) */
-  $('srLogin').onclick=function(){closeRoom();const b=$('authOpen');if(b)b.click();};
-  $('srLogout').onclick=async function(){
-    if(!confirm('Logout karna hai?'))return;
-    try{if(typeof window.earnovaLogout==='function')await window.earnovaLogout();}catch(e){}
-    user=null;closeRoom();
-  };
-
-  /* Firebase se user aata hai */
-  window.addEventListener('earnova-auth',function(e){
-    user=e.detail||null;
-    if($('studySystem').style.display==='block'){load();head();render();$('srNotes').value=D.notes||'';}
-  });
-
-  paint();
-});
-</script>
+    
     <div class="sr-card">
       <h3>📝 Naya kaam add karo</h3>
       <input id="srTitle" placeholder="e.g. ICT Chapter 3 assignment" maxlength="120">
@@ -548,12 +421,175 @@ document.addEventListener('DOMContentLoaded',function(){
     <button class="sr-btn alt" id="srLogout" type="button">Logout</button>
   </div>
 </div>
-document.getElementById('accName').innerText = name.charAt(0).toUpperCase()+name.slice(1);
-document.getElementById('accEmail').innerText = email;
-document.getElementById('accAvatar').innerText = name.charAt(0).toUpperCase();
-}
-renderStudy(); loadAccount();
-setTimeout(()=>{
-let btns=[...document.querySelectorAll('a,button')];
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today=()=>new Date().toISOString().slice(0,10);
+  const yest=()=>new Date(Date.now()-864e5).toISOString().slice(0,10);
+  let user=null, D={tasks:[],notes:'',streak:0,last:''};
+  const key=()=>'earnova_room_'+(user?(user.uid||user.email):'guest');
+
+  function load(){
+    let o={};
+    try{o=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){}
+    D=Object.assign({tasks:[],notes:'',streak:0,last:''},o);
+  }
+
+  let ct;
+  function save(){
+    try{localStorage.setItem(key(),JSON.stringify(D))}catch(e){}
+    clearTimeout(ct);
+    ct=setTimeout(function(){
+      if(user&&window.earnovaCloud)window.earnovaCloud.save(D);
+    },1500);
+  }
+
+  function touch(){
+    const t=today();
+    if(D.last===t)return;
+    D.streak=(D.last===yest())?D.streak+1:1;
+    D.last=t;
+    save();
+  }
+
+  function say(m){
+    if(typeof window.toast==='function'){try{window.toast(m)}catch(e){}}
+  }
+
+  function head(){
+    const email=(user&&user.email)||'';
+    const name=(user&&user.displayName)||(email?email.split('@')[0]:'Student');
+    const nice=name.charAt(0).toUpperCase()+name.slice(1);
+    $('srName').textContent='Assalam o Alaikum, '+nice;
+    $('srMail').textContent=email||'Guest mode';
+    $('srAv').textContent=nice.charAt(0).toUpperCase();
+    $('srGuest').style.display=user?'none':'block';
+    $('srLogout').style.display=user?'block':'none';
+    const h=new Date().getHours();
+    $('srGreet').textContent=h<12?'Subah ka goal ☀️':h<18?'Aaj ka goal 📚':'Raat ka revision 🌙';
+  }
+
+  function render(){
+    const tasks=D.tasks.slice().sort(function(a,b){
+      return ((a.done?1:0)-(b.done?1:0))||String(a.d||'9').localeCompare(String(b.d||'9'));
+    });
+    $('srList').innerHTML=tasks.length?tasks.map(function(t){
+      const late=!t.done&&t.d&&t.d<today();
+      return '<div class="sr-item '+(t.done?'done ':'')+(late?'late':'')+'">'+
+        '<input type="checkbox" data-id="'+t.id+'" '+(t.done?'checked':'')+'>'+
+        '<div>'+esc(t.t)+'<small>'+esc(t.k)+(t.d?' • '+esc(t.d):'')+(late?' • late':'')+'</small></div>'+
+        '<button class="sr-del" data-del="'+t.id+'" aria-label="Delete">🗑</button></div>';
+    }).join(''):'<p class="sr-msg">Abhi koi kaam nahi. Ek chhota sa add karo 🙂</p>';
+
+    const total=D.tasks.length;
+    const done=D.tasks.filter(function(x){return x.done}).length;
+    const p=total?Math.round(done/total*100):0;
+    $('srFill').style.width=p+'%';
+    $('srDone').textContent=done;
+    $('srLeft').textContent=total-done;
+    $('srStreak').textContent=D.streak;
+    $('srTxt').textContent=!total?'Chhota sa kaam shuru karo, baqi khud ho jayega.'
+      :p===100?'Mashallah! Sab complete. Ab araam karo 🎉'
+      :p>=50?'Aadha ho gaya, bohat acha chal rahe ho 💪'
+      :'Koi pressure nahi, ek ek kaam karte jao.';
+  }
+
+  function openRoom(){
+    load();head();render();
+    $('srNotes').value=D.notes||'';
+    $('studySystem').style.display='block';
+    document.documentElement.style.overflow='hidden';
+  }
+  function closeRoom(){
+    $('studySystem').style.display='none';
+    document.documentElement.style.overflow='';
+  }
+  window.openStudyRoom=openRoom;
+  $('srOpenBtn').onclick=openRoom;
+  $('srClose').onclick=closeRoom;
+
+  /* tasks */
+  $('srAdd').onclick=function(){
+    const t=$('srTitle').value.trim();
+    if(!t){say('Kaam ka naam likho');return}
+    D.tasks.push({id:Date.now().toString(36),t:t,d:$('srDate').value,k:$('srKind').value,done:false});
+    $('srTitle').value='';$('srDate').value='';
+    save();render();
+  };
+  $('srList').addEventListener('click',function(e){
+    const del=e.target.getAttribute('data-del');
+    if(del){D.tasks=D.tasks.filter(function(x){return x.id!==del});save();render();}
+  });
+  $('srList').addEventListener('change',function(e){
+    const id=e.target.getAttribute('data-id');
+    const t=D.tasks.find(function(x){return x.id===id});
+    if(t){t.done=e.target.checked;if(t.done)touch();save();render();}
+  });
+
+  /* notes */
+  let nt;
+  $('srNotes').addEventListener('input',function(){
+    clearTimeout(nt);
+    nt=setTimeout(function(){D.notes=$('srNotes').value;save();},500);
+  });
+
+  /* timer */
+  let left=1500,iv=null;
+  function paint(){
+    $('srClock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  }
+  $('srStart').onclick=function(){
+    if(iv){clearInterval(iv);iv=null;this.textContent='Start';return}
+    this.textContent='Pause';
+    iv=setInterval(function(){
+      left--;paint();
+      if(left<=0){
+        clearInterval(iv);iv=null;left=1500;paint();
+        $('srStart').textContent='Start';
+        touch();render();say('Session complete! Thora break lo ☕');
+      }
+    },1000);
+  };
+  $('srReset').onclick=function(){
+    clearInterval(iv);iv=null;left=1500;paint();
+    $('srStart').textContent='Start';
+  };
+
+  /* login / logout */
+  $('srLogin').onclick=function(){
+    closeRoom();
+    const b=$('authOpen');
+    if(b)b.click();
+  };
+  $('srLogout').onclick=async function(){
+    if(!confirm('Logout karna hai?'))return;
+    try{if(typeof window.earnovaLogout==='function')await window.earnovaLogout();}catch(e){}
+    user=null;closeRoom();
+  };
+
+  /* Firebase se user aata hai + cloud sync */
+  window.addEventListener('earnova-auth',function(e){
+    user=e.detail||null;
+    load();
+    if(user&&window.earnovaCloud){
+      window.earnovaCloud.load().then(function(c){
+        if(c&&Array.isArray(c.tasks)){
+          D=Object.assign(D,c);
+          try{localStorage.setItem(key(),JSON.stringify(D))}catch(x){}
+        }else if(D.tasks.length||D.notes){
+          save();
+        }
+        if($('studySystem').style.display==='block'){head();render();$('srNotes').value=D.notes||'';}
+      });
+    }else if($('studySystem').style.display==='block'){
+      head();render();$('srNotes').value=D.notes||'';
+    }
+  });
+
+  paint();
+});
+</script>
 </body>
 </html>
