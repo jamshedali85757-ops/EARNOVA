@@ -591,5 +591,31 @@ document.addEventListener('DOMContentLoaded',function(){
   paint();
 });
 </script>
+   <div id="ai-box" style="background:#fff; padding:15px; border-radius:12px; margin:15px; box-shadow:0 2px 10px #ddd;">
+  <h3>🤖 Sawal Pucho - Earnova AI</h3>
+  <textarea id="ai-q" rows="3" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;" placeholder="Apna sawal yahan likho..."></textarea>
+  <button onclick="askAI()" style="background:#6a00ff; color:#fff; border:none; padding:10px 20px; border-radius:8px; margin-top:8px; width:100%;">Pucho</button>
+  <p id="ai-ans" style="margin-top:10px; white-space:pre-wrap;"></p>
+</div>
+
+<script>
+async function askAI(){
+  let q = document.getElementById('ai-q').value;
+  let ans = document.getElementById('ai-ans');
+  if(!q){ ans.innerText = "Pehle sawal likho!"; return; }
+  ans.innerText = "Soch raha hun...";
+  try{
+    let res = await fetch("https://earnova-ai.jamshedali-85757.workers.dev", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({question: q})
+    });
+    let data = await res.json();
+    ans.innerText = data.answer || data.error || "Koi jawab nahi aya";
+  }catch(e){
+    ans.innerText = "Error: " + e.message;
+  }
+}
+</script>
 </body>
 </html>
