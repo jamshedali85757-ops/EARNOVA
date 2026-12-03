@@ -590,7 +590,11 @@ document.addEventListener('DOMContentLoaded',function(){
         }
         if($('studySystem').style.display==='block'){head();render();$('srNotes').value=D.notes||'';}
       });
-    }else if($('studySystem').style.display==='block'){
+        }else if($('studySystem').style.display==='block'){head();render();$('srNotes').value=D.notes||'';}
+  });
+  load();paint();
+});
+</script>
        
 <style>
 #ai-box {
@@ -722,12 +726,12 @@ document.addEventListener('DOMContentLoaded',function(){
       btn.disabled = false;
       btn.textContent = "✦ Ask EARNOVA AI";
     }
-  });
-})();
-</script>
-
-HTML
+     HTML
   }catch(e){
+    ans.innerText = "Error aa gaya: " + e.message;
+  }
+});
+</script>
     ans.innerText = "Error aa gaya: " + e.message;
   }
 });
