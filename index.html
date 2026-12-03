@@ -272,6 +272,13 @@ window.earnovaCloud={
     try{await dbApi.setDoc(dbApi.doc(fb.db,"users",currentUser.uid,"room","main"),d)}catch(e){}
   }
 };
+window.earnovaGetIdToken = async function () {
+  if (!firebaseReady || !currentUser) {
+    throw new Error("Please login to EARNOVA first.");
+  }
+  return await currentUser.getIdToken();
+};
+
 let _lastUid;
 setInterval(function(){
   const u=currentUser||null;
@@ -584,34 +591,142 @@ document.addEventListener('DOMContentLoaded',function(){
         if($('studySystem').style.display==='block'){head();render();$('srNotes').value=D.notes||'';}
       });
     }else if($('studySystem').style.display==='block'){
-      head();render();$('srNotes').value=D.notes||'';
-    }
-  });
+       
+<style>
+#ai-box {
+  margin: 22px 0;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#17112b,#261747);
+  color: #fff;
+  border: 1px solid #8d6a35;
+  box-shadow: 0 12px 30px #17112b25;
+}
+#ai-box .ai-heading {
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:15px;
+}
+#ai-box .ai-icon {
+  width:48px;height:48px;border-radius:15px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#9b70ff,#6033b7);
+  font-size:25px;
+}
+#ai-box h2 {margin:0;font-size:21px;color:#fff}
+#ai-box .ai-sub {color:#c8b9e4;font-size:13px;margin-top:4px}
+#ai-box textarea {
+  width:100%;box-sizing:border-box;resize:vertical;
+  min-height:105px;padding:14px;border-radius:12px;
+  border:1px solid #594577;background:#fff;color:#222;
+  font:inherit;outline:none;
+}
+#ai-box textarea:focus {border-color:#c39a52}
+#ai-box button {
+  width:100%;padding:14px;margin-top:12px;
+  border:0;border-radius:12px;
+  background:linear-gradient(90deg,#a77a32,#e0bd75);
+  color:#21172a;font-weight:800;font-size:15px;
+}
+#ai-box button:disabled {opacity:.6}
+#ai-box .ai-answer {
+  margin-top:16px;padding:15px;border-radius:12px;
+  background:#ffffff12;border:1px solid #ffffff22;
+  color:#fff;white-space:pre-wrap;line-height:1.7;
+  overflow-wrap:anywhere;min-height:45px;
+}
+#ai-box .ai-label {font-size:12px;color:#e0bd75;font-weight:700}
+</style>
 
-  paint();
-});
-</script>
-   <div id="ai-box" style="background:#fff; padding:15px; border-radius:12px; margin:15px;">
-  <h3>🤖 Sawal Pucho - Earnova AI</h3>
-  <textarea id="ai-q" rows="3" style="width:100%; padding:10px; border-radius:8px;" placeholder="Apna sawal yahan likho..."></textarea>
-  <button id="ai-btn" style="background:#6a00ff; color:#fff; border:none; padding:10px 20px; border-radius:8px; margin-top:8px; width:100%;">Pucho</button>
-  <p id="ai-ans" style="margin-top:10px; white-space:pre-wrap; color:#333;">Yahan jawab aaye ga...</p>
+<div id="ai-box">
+  <div class="ai-heading">
+    <div class="ai-icon">🤖</div>
+    <div>
+      <h2>EARNOVA AI Tutor</h2>
+      <div class="ai-sub">Your Personal Law & Learning Assistant</div>
+    </div>
+  </div>
+
+  <p style="color:#e5d9f6;font-size:14px">
+    Ask questions about Pakistani Law, English, ICT and your studies.
+  </p>
+
+  <textarea id="ai-q"
+    placeholder="Write your question here..."></textarea>
+
+  <button id="ai-btn" type="button">✦ Ask EARNOVA AI</button>
+
+  <div class="ai-answer" aria-live="polite">
+    <div class="ai-label">AI RESPONSE</div>
+    <p id="ai-ans">Your answer will appear here.</p>
+  </div>
 </div>
 
 <script>
-document.getElementById('ai-btn').addEventListener('click', async function(){
-  let q = document.getElementById('ai-q').value.trim();
-  let ans = document.getElementById('ai-ans');
-  if(!q){ ans.innerText = "Pehle sawal likho!"; return; }
-  ans.innerText = "Soch raha hun...";
-  try{
-    let res = await fetch("https://earnova-ai.jamshedali-85757.workers.dev", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({question: q})
-    });
-    let text = await res.text();
-    ans.innerText = text;
+(function () {
+  const btn = document.getElementById("ai-btn");
+  const question = document.getElementById("ai-q");
+  const answer = document.getElementById("ai-ans");
+
+  if (!btn || !question || !answer) return;
+
+  btn.addEventListener("click", async function () {
+    const q = question.value.trim();
+
+    if (!q) {
+      answer.textContent = "Please write your question first.";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "⏳ Thinking...";
+    answer.textContent = "EARNOVA AI is preparing your answer...";
+
+    try {
+      if (typeof window.earnovaGetIdToken !== "function") {
+        throw new Error("Firebase connection is not ready.");
+      }
+
+      const token = await window.earnovaGetIdToken();
+
+      const res = await fetch(
+        "https://earnova-ai.jamshedali-85757.workers.dev",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({ question: q })
+        }
+      );
+
+      const raw = await res.text();
+      let data;
+
+      try {
+        data = JSON.parse(raw);
+      } catch (e) {
+        throw new Error("Server returned an invalid response.");
+      }
+
+      if (!res.ok) {
+        throw new Error(data.error || "Request failed: " + res.status);
+      }
+
+      answer.textContent = data.answer || data.error ||
+        "AI could not generate an answer.";
+
+    } catch (error) {
+      answer.textContent = "⚠️ " + error.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✦ Ask EARNOVA AI";
+    }
+  });
+})();
+</script>
+
+HTML
   }catch(e){
     ans.innerText = "Error aa gaya: " + e.message;
   }
