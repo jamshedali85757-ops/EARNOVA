@@ -599,6 +599,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <style>
 #ai-box {
   margin: 22px 0;
+     max-width:100%;box-sizing:border-box;overflow:hidden;
   padding: 20px;
   border-radius: 20px;
   background: linear-gradient(145deg,#17112b,#261747);
@@ -726,15 +727,8 @@ document.addEventListener('DOMContentLoaded',function(){
       btn.disabled = false;
       btn.textContent = "✦ Ask EARNOVA AI";
     }
-     HTML
-  }catch(e){
-    ans.innerText = "Error aa gaya: " + e.message;
-  }
-});
+     });
+})();
 </script>
-    ans.innerText = "Error aa gaya: " + e.message;
-  }
-});
-</script>
-</body>
-</html>
+ </body>
+ </html>
