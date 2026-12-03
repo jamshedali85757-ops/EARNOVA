@@ -262,6 +262,16 @@ renderSubjects();renderSubjectFilter();renderMaterials();renderCases();renderDic
    /* EARNOVA bridge: login state study room ko batata hai */
 window.earnovaLogout=logout;
    window.toast=toast;
+window.earnovaCloud={
+  async load(){
+    if(!fb||!currentUser||!dbApi||!dbApi.getDoc)return null;
+    try{const s=await dbApi.getDoc(dbApi.doc(fb.db,"users",currentUser.uid,"room","main"));return s.exists()?s.data():null}catch(e){return null}
+  },
+  async save(d){
+    if(!fb||!currentUser||!dbApi)return;
+    try{await dbApi.setDoc(dbApi.doc(fb.db,"users",currentUser.uid,"room","main"),d)}catch(e){}
+  }
+};
 let _lastUid;
 setInterval(function(){
   const u=currentUser||null;
