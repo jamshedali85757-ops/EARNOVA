@@ -276,7 +276,7 @@ window.earnovaGetIdToken = async function () {
   if (!firebaseReady || !currentUser) {
     throw new Error("Please login to EARNOVA first.");
   }
-  return await currentUser.getIdToken();
+    return await currentUser.getIdToken(true);
 };
 
 let _lastUid;
